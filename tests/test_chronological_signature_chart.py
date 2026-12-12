@@ -107,6 +107,44 @@ def test_public_chart_losslessly_reconstructs_explicit_global_signatures(
     )
 
 
+@pytest.mark.parametrize(
+    ("rows", "channels"),
+    [
+        ([(1, 0), (1, 0), (0, 1)], 1),
+        ([(1, 0), (0, 1), (0, 1), (1, 0)], 1),
+        ([(1, 0), (0, 1), (0, 1), (1, 0)], 2),
+        ([(0, 0), (0, 0), (1, -1), (2, -2)], 2),
+        ([(1, 0, 1), (0, 1, 1), (1, 1, 2), (0, 0, 1)], 2),
+        ([(0, 0), (0, 0)], 2),
+    ],
+)
+@pytest.mark.parametrize("rank_tolerance", [None, 1e-10])
+def test_dependent_rows_preserve_the_full_chronological_span(
+    rows: list[tuple[int, ...]],
+    channels: int,
+    rank_tolerance: float | None,
+) -> None:
+    code = OffsetCode(torch.tensor(rows, dtype=torch.float64))
+    plan = LocalRealization(code, channels, 3).signature(rank_tolerance=rank_tolerance)
+    # Measure each rank on explicit lifted paths, independently of chart selection.
+    windows = torch.randn(
+        1,
+        2 * (code.dimension * channels) ** 3,
+        code.window,
+        channels,
+        generator=torch.Generator().manual_seed(39),
+        dtype=torch.float64,
+    )
+    expected = _explicit_levels(windows, code.matrix, 3)
+    assert plan.is_lossless
+    assert plan.level_dimensions == tuple(
+        int(torch.linalg.matrix_rank(level[0].flatten(1))) for level in expected
+    )
+    torch.testing.assert_close(
+        plan.reconstruct(plan.evaluate(windows)), expected, atol=1e-11, rtol=1e-9
+    )
+
+
 def test_public_decoder_transfers_every_dense_linear_readout() -> None:
     code = OffsetCode.pascal(3, 2, dtype=torch.float64)
     plan = LocalRealization(code, channels=2, max_depth=3).signature(depths=(3,))
@@ -425,3 +463,51 @@ def test_public_chart_rejects_invalid_selections(
     )
     with pytest.raises(ValueError, match=message):
         realization.signature(selection=WordSelection(**kwargs))
+
+
+def test_early_ill_conditioned_rows_do_not_hide_later_directions():
+    for rows, dimensions in (
+        ([(1, 0), (1, 1e-7), (0, 1)], (2, 4, 7)),
+        ([(1, 0), (0, 1e-25), (0, 1)], (2, 3, 4)),
+        ([(1e-12, 1), (1, 1), (1, 0)], (2, 4, 7)),
+    ):
+        code = OffsetCode(torch.tensor(rows, dtype=torch.float64))
+        plan = LocalRealization(code, 1, 3).signature()
+        assert plan.level_dimensions == dimensions
+        windows = torch.ones(1, 1, 3, 1, dtype=torch.float64)
+        torch.testing.assert_close(
+            plan.reconstruct(plan.evaluate(windows)),
+            _explicit_levels(windows, code.matrix, 3),
+            atol=1e-12,
+            rtol=1e-12,
+        )
+
+
+def test_singular_prefix_can_have_large_unpivoted_qr_diagonal():
+    from tensorsig.algebra._ordered_basis import suffix_bases
+
+    a, b, c, d = torch.tensor(
+        [[1, 2, 3, 4], [1, 3, 2, 1], [2, -2, 3, 1], [0, 0, 0, 1]],
+        dtype=torch.float64,
+    )
+    t = 2.0**-20
+    rows = torch.stack([t * a, a + t * b, b + t * c, c, d])
+    # The fourth row is spanned by the first three in exact dyadic arithmetic.
+    assert suffix_bases(rows)[0].indices == (0, 1, 2, 4)
+    assert LocalRealization(OffsetCode(rows[:-1]), 1, 1).signature().feature_count == 3
+
+
+def test_numerical_compile_budget_uses_actual_rank_before_allocating(monkeypatch):
+    import tensorsig.offset_coded_signatures._charts.chronological as chart
+
+    # The same ambient shape needs 4, 3, or 1 columns depending on the rows.
+    monkeypatch.setattr(chart, "_MAX_VALUE_ENTRIES", 12)
+    eye = torch.eye(2, dtype=torch.float64)
+    for rows, dimension in ((eye, 3), (eye[[0, 0]], 1)):
+        plan = LocalRealization(OffsetCode(rows), 1, 2).signature(depths=(2,))
+        assert plan.feature_count == dimension
+    realization = LocalRealization(OffsetCode(eye[[0, 1, 0]]), 1, 2)
+    with pytest.raises(ValueError, match="compile budget"):
+        realization.signature(depths=(2,))
+    with pytest.raises(ValueError, match="compile budget"):
+        realization.log_signature(depths=(2,))

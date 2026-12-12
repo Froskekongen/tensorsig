@@ -81,6 +81,53 @@ assert head(path).shape == (1, 3, 4)
 # `ChronologicalFiltration` restrict coordinates; `LieQuotient` changes the
 # represented algebra. They are distinct choices.
 #
+# ## Evaluate chronological words
+#
+# A chronological plan has two independent-window kernels. With
+# `backend="sparse"`, each prefix uses one parent index and a final letter.
+# For a segment $x$ and previous state $s$, start with the empty coordinate
+# $H_k(\varnothing)=s(\varnothing)$ and work down from the maximum degree.
+# The update $H_k(wa)=s(wa)+H_{k+1}(w)x_a/k$ gives a suffix of length $j$
+# its exponential weight $1/j!$ in $H_1$. Rolling removal uses the mirrored
+# tree and the negative outgoing segment.
+#
+# With `backend="dense"`, the plan computes complete tensor levels and
+# gathers the same coordinates. This can be faster when most words are
+# needed. Dense evaluation requires space for the ambient levels. The
+# default `auto` keeps pruned subsets sparse and can choose dense evaluation
+# for complete structural charts. The same choices apply to `contract`,
+# `LocalFeatures` and `LocalLinear`.
+
+# %%
+windows = increment_windows(path, size=code.window)
+torch.testing.assert_close(
+    plan.evaluate(windows, backend="sparse"),
+    plan.evaluate(windows, backend="dense"),
+)
+
+# %% [markdown]
+# ## Compile a fixed matrix code
+#
+# For an arbitrary fixed code, a later offset can add a direction after
+# several repeated or zero rows. The compiler retains the earliest rows
+# that increase the span of each suffix. A channel descent advances to the
+# next offset before selecting another row. Each skipped row is a combination
+# of earlier pivots, and those earlier offsets allow all its continuations.
+#
+# By default, the compiler orthogonalizes the ordered pivots to keep products
+# of nearly parallel rows well scaled. An explicit `rank_tolerance` applies
+# an absolute cutoff to the unscaled global matrix. A coarse cutoff can discard
+# real directions. Inspect `plan.chart_margin` and compare reconstruction with
+# dense evaluation when conditioning matters. The numerical compiler limits
+# each float64 value matrix to 2²⁵ entries (256 MiB), plus solver workspace.
+# Structural Pascal signature plans avoid this matrix entirely.
+
+# %%
+bins = OffsetCode(torch.tensor([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]], dtype=path.dtype))
+bin_plan = LocalRealization(bins, channels=1, max_depth=3).signature()
+assert bin_plan.level_dimensions == (2, 3, 4)
+
+# %% [markdown]
 # ## Compose path augmentations
 #
 # Path lifts belong to `tensorsig.augmentations` and can precede classical or

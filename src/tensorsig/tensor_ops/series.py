@@ -541,3 +541,33 @@ def _batch_mult_fused_restricted_exp(z: Tensor, A: list[Tensor]) -> list[Tensor]
             )
         ret.append(current)
     return ret
+
+
+def _word_mult_restricted_exp(
+    state: Tensor,
+    segment: Tensor,
+    parents: Tensor,
+    letters: Tensor,
+    stage_sizes: tuple[int, ...],
+) -> Tensor:
+    """Multiply a sparse tensor series by a segment exponential.
+
+    For a right product, H_k(wa) = state(wa) + H_{k+1}(w) segment(a) / k.
+    Expanding H_1 gives each suffix of length j its coefficient 1/j!.
+    Using suffix parents and initial letters gives the left product instead.
+    The empty coordinate is the input scalar at every stage.
+    """
+    if not stage_sizes:
+        # Keep the zero derivative even for the scalar-only algebra.
+        return state + segment[..., :0].sum(-1, keepdim=True)
+    scalar = state[..., :1]
+    current = scalar
+    for k, size in zip(range(len(stage_sizes), 0, -1), stage_sizes, strict=True):
+        divided = segment if k == 1 else segment / k
+        updated = torch.addcmul(
+            state[..., 1 : size + 1],
+            current.index_select(-1, parents[:size]),
+            divided.index_select(-1, letters[:size]),
+        )
+        current = torch.cat((scalar, updated), dim=-1)
+    return current

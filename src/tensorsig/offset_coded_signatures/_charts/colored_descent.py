@@ -258,3 +258,32 @@ def generic_scalar_dimension(
 ) -> int:
     """Return the exact colored-descent feature count at one degree."""
     return generic_scalar_dimensions(kernel_size, code_dim, in_channels, depth)[-1]
+
+
+def pivot_dimensions(
+    pivots: tuple[tuple[int, ...], ...], channels: int, depth: int
+) -> tuple[int, ...]:
+    """Count chronological leaves across all channel words without enumeration.
+
+    After a channel descent the next pivot must be strictly later. For each
+    previous offset, moving to the next previous channel changes just one
+    term from a weak to a strict transition. The last suffix is empty.
+    """
+    window = len(pivots) - 1
+    current = [[1] * channels for _ in range(window)]
+    dimensions = []
+    for _ in range(depth):
+        totals = [
+            [sum(current[r][j] for r in indices) for j in range(channels)]
+            for indices in pivots
+        ]
+        current = []
+        for weak, strict in zip(totals, totals[1:]):
+            count = sum(weak)
+            row = []
+            for same, later in zip(weak, strict, strict=True):
+                row.append(count)
+                count += later - same
+            current.append(row)
+        dimensions.append(current[0][0])
+    return tuple(dimensions)

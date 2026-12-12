@@ -425,6 +425,28 @@ def test_minimal_logsignature_reconstructs_explicit_projected_path(
     torch.testing.assert_close(ambient, expected, atol=1e-9, rtol=1e-7)
 
 
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [(1, 0), (1, 0), (0, 1)],
+        [(1, 0), (0, 1), (0, 1), (1, 0)],
+    ],
+)
+def test_logsignature_recovers_late_directions_after_dependent_rows(
+    rows: list[tuple[int, ...]],
+) -> None:
+    code = OffsetCode(torch.tensor(rows, dtype=torch.float64))
+    plan = LocalRealization(code, channels=2, max_depth=3).log_signature()
+    windows = increment_windows(_path(seed=14), size=code.window)
+    expected, words = _explicit_projected_log_signature(windows, code, 3)
+
+    assert plan.ambient_words == words
+    assert plan.is_lossless
+    for backend in ("dense", "sparse"):
+        actual = plan.reconstruct(plan.evaluate(windows, backend=backend))
+        torch.testing.assert_close(actual, expected, atol=1e-11, rtol=1e-9)
+
+
 def test_coordinate_filtration_is_nested_and_explicitly_lossy() -> None:
     code = OffsetCode.pascal(4, 3, orthonormal=False, dtype=torch.float64)
     realization = LocalRealization(code, channels=2, max_depth=3)
@@ -576,3 +598,9 @@ def test_minimal_logsignature_rejects_a_trainable_offset_code() -> None:
 
     with pytest.raises(ValueError, match="fixed OffsetCode"):
         LocalRealization(code, channels=2, max_depth=2).log_signature()
+
+
+def test_single_direction_has_no_higher_primitive_coordinates():
+    code = OffsetCode(torch.tensor([[0, 0], [1, -1]], dtype=torch.float64))
+    plan = LocalRealization(code, channels=1, max_depth=4).log_signature()
+    assert plan.level_dimensions == (1, 0, 0, 0)

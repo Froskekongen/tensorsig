@@ -31,6 +31,11 @@ from typing import Literal
 import torch
 from torch import Tensor
 
+from tensorsig.algebra._ordered_basis import (
+    _ordered_independent_rows,
+    _rank_revealing_subspaces,
+    _resolve_rank_tolerance,
+)
 from tensorsig.algebra.eulerian import eulerian_project_columns
 from tensorsig.algebra.lyndon import lyndon_words
 from tensorsig.tensor_ops.series import signature_levels_from_increments
@@ -39,8 +44,9 @@ from .codes import AlphabetMap, OffsetCode
 from ._charts.chronological import (
     _ChronologicalLevel,
     _build_chronological_level,
-    _canonical_value_basis,
+    _build_signature_source_basis,
     _compile_chronological_levels,
+    _value_bases,
 )
 from ._charts.pascal import _PascalDecoder
 from ._word_program import (
@@ -51,11 +57,7 @@ from ._word_program import (
 from .coordinates import ChronologicalFiltration, WordSelection
 from ._charts.primitive import (
     _PrimitiveLevel,
-    _build_signature_source_basis,
     _flat_word_index,
-    _ordered_independent_rows,
-    _rank_revealing_subspaces,
-    _resolve_rank_tolerance,
     compile_primitive_chart,
 )
 from .quotients import LieQuotient, QuotientBasisElement
@@ -213,7 +215,7 @@ class SignaturePlan(_CompiledPlan):
 
     @property
     def state_count(self) -> int | None:
-        """Unique prefix states, including the empty word, used by evaluation."""
+        """Unique prefix states, including the empty word, for sparse evaluation."""
         if self.coordinates != "chronological":
             return None
         return self._word_program.state_count
@@ -242,10 +244,20 @@ class SignaturePlan(_CompiledPlan):
         if self.coordinates != "chronological":
             raise ValueError("Dense plans do not have chronological word labels.")
 
+    @property
+    def _dense_order(self) -> bool:
+        """True when flattening the requested tensor levels is already correct."""
+        return self.coordinates == "dense" or (
+            self.certification == "structural"
+            and all(
+                level.feature_count == level.ambient_dimension for level in self._levels
+            )
+        )
+
     def _coordinates_from_levels(
         self, levels: list[Tensor] | tuple[Tensor, ...]
     ) -> Tensor:
-        if self.coordinates == "dense":
+        if self._dense_order:
             return torch.cat(
                 [levels[depth - 1].flatten(start_dim=2) for depth in self.depths],
                 dim=-1,
@@ -254,16 +266,51 @@ class SignaturePlan(_CompiledPlan):
             [
                 levels[level.depth - 1]
                 .flatten(start_dim=2)
-                .index_select(-1, level.flat_indices.to(levels[0].device))
+                .index_select(-1, level.indices_on(levels[0].device))
                 for level in self._levels
             ],
             dim=-1,
         )
 
-    def _evaluate(self, windows: Tensor, matrix: Tensor) -> Tensor:
-        validate_increment_windows(windows, size=self.window, channels=self.channels)
-        matrix = matrix.to(device=windows.device, dtype=windows.dtype)
+    def _automatic_backend(self, windows: Tensor) -> str:
+        """Use dense kernels only for complete, measured workloads."""
         if self.coordinates == "dense":
+            return "dense"
+        # Pruned and high-depth programs must never pay for ambient levels.
+        # For longer windows the dense Metal kernel switches from a single
+        # contraction to a scan, where the prefix recurrence is competitive.
+        if (
+            self.max_depth <= 6
+            and len(self.depths) == self.max_depth
+            and self._dense_order
+        ):
+            if windows.device.type == "cpu" and windows.dtype in {
+                torch.float32,
+                torch.float64,
+            }:
+                return "dense"
+            if (
+                windows.device.type == "mps"
+                and windows.dtype == torch.float32
+                and self.window <= self.output_dimension
+            ):
+                return "dense"
+        return "sparse"
+
+    def _evaluate(
+        self, windows: Tensor, matrix: Tensor, *, backend: str = "auto"
+    ) -> Tensor:
+        validate_increment_windows(windows, size=self.window, channels=self.channels)
+        if backend == "auto":
+            backend = self._automatic_backend(windows)
+        if backend not in {"dense", "sparse"}:
+            raise ValueError("Signature backend must be 'auto', 'dense', or 'sparse'.")
+        if backend == "sparse" and self.coordinates == "dense":
+            raise ValueError("Sparse evaluation requires chronological coordinates.")
+        matrix = matrix.to(device=windows.device, dtype=windows.dtype)
+        if backend == "dense":
+            if self.output_dimension**self.max_depth > torch.iinfo(torch.long).max:
+                raise OverflowError("Dense evaluation exceeds int64 indexing.")
             if isinstance(self.mapping, OffsetCode):
                 lifted = torch.einsum("bnrc,re->bnrce", windows, matrix).flatten(-2)
             else:
@@ -276,15 +323,24 @@ class SignaturePlan(_CompiledPlan):
             )
         return evaluate_word_program(windows, matrix, self._word_program)
 
-    def evaluate(self, windows: Tensor) -> Tensor:
-        """Evaluate the compiled coordinates on increment windows."""
-        return self._evaluate(windows, self._matrix_tensor())
+    def evaluate(self, windows: Tensor, *, backend: str = "auto") -> Tensor:
+        """Evaluate the compiled coordinates on independent increment windows.
 
-    def contract(self, windows: Tensor, weight: Tensor) -> Tensor:
+        For chronological plans, ``sparse`` uses Horner updates on the prefix
+        tree and ``dense`` gathers the same words from complete tensor levels.
+        The default ``auto`` keeps selected subsets sparse. Complete structural
+        charts through depth six can use dense kernels on CPU (float32 or
+        float64), or on MPS float32 if the window fits the alphabet width.
+        """
+        return self._evaluate(windows, self._matrix_tensor(), backend=backend)
+
+    def contract(
+        self, windows: Tensor, weight: Tensor, *, backend: str = "auto"
+    ) -> Tensor:
         """Contract features with ``(outputs, features)`` weights."""
         if weight.ndim != 2 or weight.shape[1] != self.feature_count:
             raise ValueError(f"weight must have shape (outputs, {self.feature_count}).")
-        features = self.evaluate(windows)
+        features = self.evaluate(windows, backend=backend)
         return features @ weight.to(device=features.device, dtype=features.dtype).T
 
     def reconstruct(self, features: Tensor) -> tuple[Tensor, ...]:
@@ -484,43 +540,35 @@ def _compile_signature(
     tolerances = []
     margins = []
     structural = mapping.family == "pascal" and rank_tolerance is None
-    levels = (
-        list(
-            _compile_chronological_levels(
-                mapping.window,
-                mapping.dimension,
-                realization.channels,
-                selected_depths,
-                selection=selection,
-            )
+    if structural:
+        levels = _compile_chronological_levels(
+            mapping.window,
+            mapping.dimension,
+            realization.channels,
+            selected_depths,
+            selection=selection,
         )
-        if structural
-        else []
-    )
-    for depth in () if structural else selected_depths:
+    else:
         if selection is not None:
             raise ValueError("Selected chronological charts require a Pascal code.")
         code = mapping._runtime_matrix().detach().cpu().double()
-        try:
+        matrices = _value_bases(
+            code, realization.channels, selected_depths, rank_tolerance
+        )
+        levels = []
+        for depth, value_basis in zip(selected_depths, matrices, strict=True):
             basis = _build_signature_source_basis(
                 code,
                 in_channels=realization.channels,
                 depth=depth,
                 rank_tolerance=rank_tolerance,
+                value_basis=value_basis,
             )
-        except RuntimeError as error:
-            if "expected local primitive rank" not in str(error):
-                raise
-            raise ValueError(
-                "The numerical chronological chart is ambiguous; provide an "
-                "explicit rank_tolerance or use coordinates='dense'."
-            ) from error
-        levels.append(basis)
-        value_basis = _canonical_value_basis(code, realization.channels, depth)
-        coordinate_matrix = value_basis.index_select(0, basis.flat_indices)
-        tolerances.append(_resolve_rank_tolerance(value_basis, rank_tolerance))
-        if coordinate_matrix.numel():
-            margins.append(float(torch.linalg.svdvals(coordinate_matrix)[-1]))
+            levels.append(basis)
+            coordinate_matrix = value_basis.index_select(0, basis.flat_indices)
+            tolerances.append(_resolve_rank_tolerance(value_basis, rank_tolerance))
+            if coordinate_matrix.numel():
+                margins.append(float(torch.linalg.svdvals(coordinate_matrix)[-1]))
 
     return _compiled_plan(
         SignaturePlan,
@@ -896,15 +944,18 @@ def _compile_unquotiented_log(
         raise ValueError("Minimal logsignature charts require a fixed OffsetCode.")
     if filtration is not None and not code.is_graded:
         raise ValueError("ChronologicalFiltration requires a graded OffsetCode.")
+    matrix = code._runtime_matrix().detach().cpu().double()
+    matrices = _value_bases(matrix, realization.channels, depths, rank_tolerance)
     bases = tuple(
         compile_primitive_chart(
-            code._runtime_matrix(),
+            matrix,
             realization.channels,
             depth,
             max_degree=(None if filtration is None else filtration.max_degree),
             rank_tolerance=rank_tolerance,
+            value_basis=value_basis,
         )
-        for depth in depths
+        for depth, value_basis in zip(depths, matrices, strict=True)
     )
     margins = [basis.chart_margin for basis in bases if basis.chart_margin is not None]
     return _compiled_plan(
@@ -1003,10 +1054,12 @@ def _compile_quotiented_log(
     primitive_subspace, _, _ = _rank_revealing_subspaces(
         ambient_functions,
         rank_tolerance,
+        scale_floor=1.0,
     )
     local_subspace, _, tolerance = _rank_revealing_subspaces(
         represented_map,
         rank_tolerance,
+        scale_floor=1.0,
     )
     primitive_dimension = primitive_subspace.shape[1]
     local_rank = local_subspace.shape[1]

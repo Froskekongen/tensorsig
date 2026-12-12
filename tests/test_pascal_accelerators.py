@@ -103,9 +103,12 @@ def test_pascal_accelerator_against_cpu_float64(device, orthonormal, selected):
             decoded_reference, reference_path, decoded_cotangent.double()
         )[0]
 
-    for backend in ("vectorized", "rolling"):
+    for backend in ("vectorized", "dense", "auto", "rolling"):
         candidate_path = runtime_path.detach().clone().requires_grad_()
         layer = LocalFeatures(plan, stride=stride, backend=backend)
+        if backend in {"vectorized", "dense"}:
+            with torch.inference_mode():
+                layer(candidate_path)
         actual = layer(candidate_path)
         actual_vjp = torch.autograd.grad(
             actual, candidate_path, cotangent.to(device), retain_graph=not selected

@@ -82,9 +82,15 @@ class LocalFeatures(torch.nn.Module):
         self.chunk_size = _validate_chunk_size(chunk_size)
 
         if isinstance(plan, SignaturePlan):
-            allowed = {"auto", "vectorized", "rolling"}
+            allowed = {"auto", "vectorized", "rolling", "dense", "sparse"}
             if self.backend not in allowed:
-                raise ValueError("backend must be 'auto', 'vectorized', or 'rolling'.")
+                raise ValueError(
+                    "backend must be 'auto', 'vectorized', 'rolling', 'dense', or 'sparse'."
+                )
+            if self.backend == "sparse" and plan.coordinates == "dense":
+                raise ValueError(
+                    "Sparse evaluation requires chronological coordinates."
+                )
             if self.backend == "rolling":
                 if not isinstance(plan.mapping, OffsetCode):
                     raise ValueError("rolling requires a separable OffsetCode.")
@@ -185,7 +191,10 @@ class LocalFeatures(torch.nn.Module):
             )
         if isinstance(self.plan, SignaturePlan):
             assert self.matrix is not None
-            return self.plan._evaluate(windows, self.matrix)
+            backend = self.backend
+            if backend == "vectorized":
+                backend = "dense" if self.plan.coordinates == "dense" else "sparse"
+            return self.plan._evaluate(windows, self.matrix, backend=backend)
         if isinstance(self.plan, LogSignaturePlan):
             assert self.matrix is not None
             return self.plan._evaluate(
@@ -197,6 +206,9 @@ class LocalFeatures(torch.nn.Module):
 
     def _constant_code_signature(self, path: Tensor) -> Tensor | None:
         if not isinstance(self.plan, SignaturePlan):
+            return None
+        if not self.plan._dense_order:
+            # The classical sliding kernel materializes every ambient word.
             return None
         if not isinstance(self.plan.mapping, OffsetCode):
             return None

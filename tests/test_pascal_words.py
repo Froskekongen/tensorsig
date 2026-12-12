@@ -200,6 +200,55 @@ def test_rolling_closure_and_left_multiplication_match_dense_chen():
         )
 
 
+@pytest.mark.parametrize("left", [False, True])
+def test_append_arbitrary_state_and_gradients_match_all_chen_cuts(left):
+    # A general series need not have unit scalar or satisfy shuffle identities.
+    words = ((0, 1, 1, 2, 0), (0, 1, 1, 2, 1), (2, 0, 2))
+    program = _compile_word_program(words, 1, rolling=left)
+    generator = torch.Generator().manual_seed(754)
+    state = torch.randn(
+        2, program.state_count, 3, dtype=torch.float64, generator=generator
+    )
+    state = state.transpose(1, 2).requires_grad_()
+    segment = torch.randn(2, 3, 3, dtype=torch.float64, generator=generator)
+    segment[0, 0] = 0
+    segment[0, 1, 1] = 0
+    segment.requires_grad_()
+
+    actual = append_word_state(state, segment, program, left=left)
+    coordinates = dict(zip(program.words, state.unbind(-1), strict=True))
+    expected = []
+    for word in program.words:
+        value = coordinates[word]
+        for k in range(1, len(word) + 1):
+            factor, source = (word[:k], word[k:]) if left else (word[-k:], word[:-k])
+            exponential = segment[..., factor].prod(-1) / math.factorial(k)
+            value = value + coordinates[source] * exponential
+        expected.append(value)
+    expected = torch.stack(expected, dim=-1)
+    torch.testing.assert_close(actual, expected, atol=1e-12, rtol=1e-11)
+    weight = torch.randn(actual.shape, dtype=actual.dtype, generator=generator)
+    torch.testing.assert_close(
+        torch.autograd.grad(actual, (state, segment), weight),
+        torch.autograd.grad(expected, (state, segment), weight),
+        atol=1e-12,
+        rtol=1e-11,
+    )
+
+
+@pytest.mark.parametrize("left", [False, True])
+def test_append_scalar_only_keeps_zero_segment_gradient(left):
+    program = _compile_word_program(((),), 1, rolling=left)
+    state = torch.tensor([-2.0], requires_grad=True)
+    segment = torch.tensor([1.0, 2.0], requires_grad=True)
+    actual = append_word_state(state, segment, program, left=left)
+    torch.testing.assert_close(actual, state)
+    torch.testing.assert_close(
+        torch.autograd.grad(actual.sum(), (state, segment)),
+        (torch.ones_like(state), torch.zeros_like(segment)),
+    )
+
+
 def test_empty_outputs_keep_zero_gradients_to_inputs_and_code():
     windows = torch.randn(2, 3, 2, dtype=torch.float64, requires_grad=True)
     code = torch.randn(3, 2, dtype=torch.float64, requires_grad=True)

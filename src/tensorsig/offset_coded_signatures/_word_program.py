@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-import math
 
 import torch
 from torch import Tensor
+
+from tensorsig.algebra._word_tree import WordTree
 
 
 @dataclass(frozen=True, eq=False)
@@ -17,12 +18,9 @@ class _WordProgram:
     code_dimension: int
     required_width: int
     output_indices: Tensor
-    _letters: tuple[Tensor, ...] = field(repr=False)
-    _right_sources: tuple[Tensor, ...] = field(repr=False)
-    _left_sources: tuple[Tensor, ...] | None = field(repr=False)
-    _inverse_factorials: tuple[Tensor, ...] = field(repr=False)
-    _dtype: torch.dtype = field(default=torch.float64, repr=False)
-    _bound_cache: dict[tuple[torch.device, torch.dtype], _WordProgram] = field(
+    _right: WordTree = field(repr=False)
+    _left: WordTree | None = field(repr=False)
+    _bound_cache: dict[torch.device, _WordProgram] = field(
         default_factory=dict, repr=False, compare=False
     )
 
@@ -34,51 +32,37 @@ class _WordProgram:
     def device(self) -> torch.device:
         return self.output_indices.device
 
-    @property
-    def dtype(self) -> torch.dtype:
-        return self._dtype
-
     def to(
         self,
         device: torch.device | str | None = None,
         dtype: torch.dtype | None = None,
     ) -> _WordProgram:
+        """The index tables can be shared across floating-point precisions."""
         device = self.device if device is None else torch.device(device)
-        dtype = self.dtype if dtype is None else dtype
-        if not dtype.is_floating_point:
+        if dtype is not None and not dtype.is_floating_point:
             raise ValueError("word programs require a floating-point dtype.")
-        if device == self.device and dtype == self.dtype:
+        if device == self.device:
             return self
-        key = (device, dtype)
-        if key not in self._bound_cache:
-            self._bound_cache[key] = _WordProgram(
-                words=self.words,
-                code_dimension=self.code_dimension,
-                required_width=self.required_width,
-                output_indices=self.output_indices.to(device=device),
-                _letters=tuple(value.to(device=device) for value in self._letters),
-                _right_sources=tuple(
-                    value.to(device=device) for value in self._right_sources
-                ),
-                _left_sources=(
-                    None
-                    if self._left_sources is None
-                    else tuple(value.to(device=device) for value in self._left_sources)
-                ),
-                _inverse_factorials=tuple(
-                    value.to(device=device, dtype=dtype)
-                    for value in self._inverse_factorials
-                ),
-                _dtype=dtype,
-            )
-        return self._bound_cache[key]
+        if device not in self._bound_cache:
+            # A first inference call may be followed by a training step.
+            with torch.inference_mode(False):
+                self._bound_cache[device] = _WordProgram(
+                    words=self.words,
+                    code_dimension=self.code_dimension,
+                    required_width=self.required_width,
+                    output_indices=self.output_indices.to(device=device),
+                    _right=self._right.to(device),
+                    _left=None if self._left is None else self._left.to(device),
+                )
+        return self._bound_cache[device]
 
     def gather(self, state: Tensor) -> Tensor:
         if state.ndim < 1 or state.shape[-1] != self.state_count:
             raise ValueError(f"Expected state with {self.state_count} coordinates.")
-        return state.index_select(-1, self.output_indices.to(device=state.device))
+        return state.index_select(-1, self.to(state.device).output_indices)
 
 
+@torch.inference_mode(False)
 def _compile_word_program(
     words: tuple[tuple[int, ...], ...],
     code_dimension: int,
@@ -124,38 +108,6 @@ def _compile_word_program(
             closure.update(word[:length] for length in range(1, len(word)))
     ordered = tuple(sorted(closure, key=lambda word: (len(word), word)))
     positions = {word: index for index, word in enumerate(ordered)}
-    letters = []
-    right_sources = []
-    left_sources = []
-    inverse_factorials = []
-    for depth in range(1, len(ordered[-1]) + 1):
-        nodes = tuple(word for word in ordered if len(word) == depth)
-        letters.append(torch.tensor(nodes, dtype=torch.long).reshape(-1, depth))
-        right_sources.append(
-            torch.tensor(
-                [
-                    [positions[word[: depth - count]] for count in range(depth + 1)]
-                    for word in nodes
-                ],
-                dtype=torch.long,
-            ).reshape(-1, depth + 1)
-        )
-        if rolling:
-            left_sources.append(
-                torch.tensor(
-                    [
-                        [positions[word[count:]] for count in range(depth + 1)]
-                        for word in nodes
-                    ],
-                    dtype=torch.long,
-                ).reshape(-1, depth + 1)
-            )
-        inverse_factorials.append(
-            torch.tensor(
-                [1 / math.factorial(count) for count in range(depth + 1)],
-                dtype=torch.float64,
-            )
-        )
     return _WordProgram(
         words=ordered,
         code_dimension=code_dimension,
@@ -164,10 +116,8 @@ def _compile_word_program(
         output_indices=torch.tensor(
             [positions[word] for word in words], dtype=torch.long
         ),
-        _letters=tuple(letters),
-        _right_sources=tuple(right_sources),
-        _left_sources=tuple(left_sources) if rolling else None,
-        _inverse_factorials=tuple(inverse_factorials),
+        _right=WordTree.compile(positions),
+        _left=WordTree.compile(positions, left=True) if rolling else None,
     )
 
 
@@ -284,25 +234,10 @@ def append_word_state(
     if not state.dtype.is_floating_point:
         raise ValueError("state and segment must have a floating-point dtype.")
     program = program.to(device=state.device, dtype=state.dtype)
-    sources = program._left_sources if left else program._right_sources
-    if sources is None:
+    tree = program._left if left else program._right
+    if tree is None:
         raise ValueError("Left multiplication requires a rolling word program.")
-    next_levels = [state[..., :1] + segment[..., :1].sum(dim=-1, keepdim=True) * 0]
-    for depth, (letters, source, factorials) in enumerate(
-        zip(program._letters, sources, program._inverse_factorials, strict=True),
-        start=1,
-    ):
-        count = len(letters)
-        values = segment.index_select(-1, letters.flatten()).reshape(
-            *segment.shape[:-1], count, depth
-        )
-        products = (values if left else values.flip(-1)).cumprod(-1)
-        exponential = torch.cat((torch.ones_like(values[..., :1]), products), dim=-1)
-        old_state = state.index_select(-1, source.flatten()).reshape(
-            *state.shape[:-1], count, depth + 1
-        )
-        next_levels.append((old_state * exponential * factorials).sum(dim=-1))
-    return torch.cat(next_levels, dim=-1)
+    return tree.multiply(state, segment)
 
 
 def initialize_word_state(
@@ -325,19 +260,20 @@ def initialize_word_state(
         raise ValueError("A program letter exceeds the input alphabet width.")
     program = program.to(device=windows.device, dtype=windows.dtype)
     code = code.to(device=windows.device, dtype=windows.dtype)
-    # One value connects each input to empty outputs without overflowing a sum
-    # of otherwise finite increments or code coefficients.
-    zero = windows.flatten(-2)[..., :1].sum(dim=-1) * 0 + code.reshape(-1)[:1].sum() * 0
+    leading = windows.shape[:-2]
     state = torch.cat(
         (
-            (zero + 1).unsqueeze(-1),
-            zero.unsqueeze(-1).expand(*zero.shape, program.state_count - 1),
+            windows.new_ones((*leading, 1)),
+            windows.new_zeros((*leading, program.state_count - 1)),
         ),
         dim=-1,
     )
+    if not windows.shape[-2] or program.state_count == 1:
+        # No products connect the graph. Empty sums also avoid overflow.
+        return state + windows[..., :0, :].sum((-2, -1)).unsqueeze(-1) + code[:0].sum()
     for offset in range(windows.shape[-2]):
         segment = (windows[..., offset, :, None] * code[offset]).flatten(-2)
-        state = append_word_state(state, segment, program)
+        state = program._right.multiply(state, segment)
     return state
 
 

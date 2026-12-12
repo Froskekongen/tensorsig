@@ -112,3 +112,101 @@ def test_structural_operations_do_not_use_numerical_decoder(monkeypatch):
     assert not plan._decoder_cache
     decoded = plan.reconstruct_words(features, torch.tensor([[3, 3, 2]]))
     assert torch.isfinite(decoded).all()
+
+
+def test_sparse_selection_prunes_before_materializing_an_ambient_chart():
+    # All 2**64 words are admissible, but only the all-zero word is requested.
+    code = OffsetCode.pascal(128, 2, orthonormal=False, dtype=torch.float64)
+    plan = LocalRealization(code, 1, 64).signature(
+        selection=WordSelection(max_complexity=0), depths=(64,)
+    )
+    assert plan.level_dimensions == (1,)
+    assert plan.state_count == 65
+    assert not plan.is_lossless
+    windows = torch.zeros(1, 1, 128, 1, dtype=torch.float64)
+    assert plan.evaluate(windows).item() == 0
+    assert plan._levels[0]._flat_indices is None
+    with pytest.raises(OverflowError, match="int64"):
+        plan.evaluate(windows, backend="dense")
+
+
+@pytest.mark.parametrize("backend", ["auto", "sparse", "dense", "vectorized"])
+def test_signature_backend_preserves_selection_layers_and_gradients(backend):
+    from tensorsig.offset_coded_signatures.layers import LocalFeatures
+    from tensorsig.offset_coded_signatures.windows import increment_windows
+
+    realization = LocalRealization(OffsetCode.pascal(4, 2, dtype=torch.float64), 2, 4)
+    selection = WordSelection(
+        max_complexity=3,
+        max_temporal_degree=2,
+        max_channel_descents=1,
+        descent_sets=((2,), (1, 3)),
+    )
+    plan = realization.signature(selection=selection, depths=(2, 4))
+    assert plan.level_dimensions[0] == 0
+    generator = torch.Generator().manual_seed(318)
+    path = torch.randn(
+        2, 7, 2, generator=generator, dtype=torch.float64, requires_grad=True
+    )
+    x = increment_windows(path, 4)
+    y = LocalFeatures(plan, backend=backend)(path)
+    expected = plan.evaluate(x, backend="sparse")
+    weight = torch.randn(
+        2, plan.feature_count, generator=generator, dtype=torch.float64
+    )
+    torch.testing.assert_close(y, expected)
+    torch.testing.assert_close(
+        torch.autograd.grad(y.sum(), path)[0],
+        torch.autograd.grad(expected.sum(), path)[0],
+    )
+    if backend != "vectorized":
+        torch.testing.assert_close(
+            plan.contract(x, weight, backend=backend), expected @ weight.T
+        )
+
+
+def test_automatic_backend_keeps_pruned_outputs_sparse():
+    code = OffsetCode.pascal(5, 2, dtype=torch.float64)
+    realization = LocalRealization(code, 2, 2)
+    x = torch.ones(2, 1, 5, 2, dtype=torch.float64)
+    full = realization.signature()
+    subset = realization.signature(selection=WordSelection(max_complexity=1))
+    torch.testing.assert_close(full.evaluate(x), full.evaluate(x, backend="dense"))
+    assert not full._program_cache
+    subset.evaluate(x)
+    assert subset._program_cache and subset._levels[1]._flat_indices is None
+    with pytest.raises(ValueError, match="chronological"):
+        realization.signature(coordinates="dense").evaluate(x, backend="sparse")
+    with pytest.raises(ValueError, match="backend"):
+        full.evaluate(x, backend="other")
+
+
+def test_pruned_constant_layer_avoids_dense_sliding_kernel(monkeypatch):
+    from tensorsig.offset_coded_signatures import layers
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Materialized the ambient tensor for a sparse selection.")
+
+    monkeypatch.setattr(layers, "windowed_signature", forbidden)
+    plan = LocalRealization(OffsetCode.constant(4), 3, 4).signature(
+        selection=WordSelection(max_channel_descents=0)
+    )
+    path = torch.arange(18, dtype=plan.matrix.dtype).reshape(1, 6, 3)
+    torch.testing.assert_close(
+        layers.LocalFeatures(plan)(path),
+        layers.LocalFeatures(plan, backend="sparse")(path),
+    )
+
+
+@pytest.mark.parametrize("backend", ["sparse", "dense"])
+def test_compiled_gathers_support_training_after_inference_warmup(backend):
+    plan = LocalRealization(OffsetCode.pascal(5, 2), 2, 3).signature(
+        selection=WordSelection(max_complexity=1)
+    )
+    x = torch.ones(1, 2, 5, 2, requires_grad=True)
+    with torch.inference_mode():
+        frozen = plan.evaluate(x, backend=backend)
+    y = plan.evaluate(x, backend=backend)
+    torch.testing.assert_close(y, frozen)
+    (gradient,) = torch.autograd.grad(y.sum(), x)
+    assert torch.isfinite(gradient).all()
