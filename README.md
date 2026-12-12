@@ -3,20 +3,23 @@
 `tensorsig` provides differentiable signature, log-signature, and offset-coded
 signature features for PyTorch.
 
-The first release is being prepared. The public API may change between `0.x`
-releases.
+The public API may change between `0.x` releases.
 
 ## Installation
 
 `tensorsig` requires Python 3.14 or newer and PyTorch 2.14 or newer.
 
-Until the first PyPI release, install from a checkout of this repository:
+Install from [PyPI](https://pypi.org/project/tensorsig/).
 
 ```console
-python -m pip install .
+python -m pip install tensorsig
 ```
 
-After publication, install with `python -m pip install tensorsig`.
+To upgrade from 0.1.x, run `python -m pip install --upgrade tensorsig`.
+If you use custom offset matrices, recompile your chronological plans and
+check the word labels and dimensions before reusing cached features or model
+weights. Version 0.2.0 fixes a reconstruction error that could silently omit
+directions after repeated or dependent rows.
 
 ## Quick start
 
@@ -50,8 +53,6 @@ Start with the practitioner guides to
 [signatures and logsignatures](https://froskekongen.github.io/tensorsig/signatures/).
 The complete callable surface is in the
 [API reference](https://froskekongen.github.io/tensorsig/api/).
-The hosted documentation will become available with the first release. Until
-then, use the local preview described under [Development](#development).
 
 ## Choosing local features
 
@@ -69,7 +70,10 @@ count increments; classical windows count points. Path augmentations are shared
 across both families and run before window extraction.
 
 ## Citing
-If you use this package in your research, please cite as follows:
+
+Please cite the software version or commit you used. The current release
+metadata is in [CITATION.cff](https://github.com/Froskekongen/tensorsig/blob/main/CITATION.cff).
+The following examples cite the archived 0.1.0 release.
 
 ```bibtex
 @software{aune2026tensorsig,
@@ -87,8 +91,6 @@ If you use this package in your research, please cite as follows:
 Aune, E. (2026). tensorsig (Version 0.1.0) [Computer software]. Zenodo.
 https://doi.org/10.5281/zenodo.23886748
 ```
-
-See [CITATION.cff](https://github.com/Froskekongen/tensorsig/blob/main/CITATION.cff).
 
 ## Development
 
@@ -122,9 +124,7 @@ Validate a prepared release with `scripts/release.sh --check X.Y.Z`, then publis
 it from clean `main` with `scripts/release.sh X.Y.Z`. Keep the package version and
 `CITATION.cff` version aligned, and set `date-released` in `CITATION.cff` to the
 actual release date before running the release checks. GitHub Actions publishes
-to PyPI and deploys the documentation when the GitHub Release is published. The
-PyPI Trusted Publisher and GitHub Pages Actions source must be configured before
-the first release.
+to PyPI and deploys the documentation when the GitHub Release is published.
 
 ## License
 

@@ -3,7 +3,7 @@ message: >-
   If you use tensorsig, please cite the software version or commit you used.
 type: software
 title: tensorsig
-version: "0.1.1"
+version: "0.2.0"
 abstract: >-
   Differentiable tensor signatures, offset-coded signatures, and
   log-signatures for PyTorch.
@@ -18,4 +18,4 @@ keywords:
 repository-code: https://github.com/Froskekongen/tensorsig
 url: https://github.com/Froskekongen/tensorsig
 license: MIT
-date-released: "2026-11-02"
+date-released: "2026-12-12"

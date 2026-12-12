@@ -37,6 +37,19 @@ def main() -> None:
     )
     features = LocalFeatures(plan)(path)
     torch.testing.assert_close(features, windows)
+
+    # A repeated code row must not hide the independent direction that follows.
+    bins = OffsetCode(path.new_tensor([[1, 0], [1, 0], [0, 1]]))
+    realization = LocalRealization(bins, channels=1, max_depth=3)
+    chart = realization.signature()
+    assert chart.level_dimensions == (2, 3, 4)
+    increments = path.new_ones(1, 1, 3, 1)
+    sparse = chart.evaluate(increments, backend="sparse")
+    dense = realization.signature(coordinates="dense")
+    torch.testing.assert_close(
+        chart.reconstruct(sparse), dense.reconstruct(dense.evaluate(increments))
+    )
+
     loss = sig.square().sum() + logsig.square().sum() + features.square().sum()
     loss.backward()
     assert path.grad is not None and torch.isfinite(path.grad).all()
