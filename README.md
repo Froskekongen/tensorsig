@@ -98,6 +98,9 @@ The project uses [uv](https://docs.astral.sh/uv/) and keeps its development
 environment in the committed `uv.lock`. Python requirements are defined in
 `pyproject.toml`.
 
+All C++ implementations target C++20. Select the standard explicitly in
+build commands with `-std=c++20` for Clang, GCC, and `nvcc`.
+
 ```console
 uv sync --locked
 uv run ruff check .
