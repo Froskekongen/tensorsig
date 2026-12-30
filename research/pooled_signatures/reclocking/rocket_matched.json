@@ -1,0 +1,148 @@
+{
+  "train": 3601,
+  "test": 1320,
+  "seeds": [
+    4319,
+    4320,
+    4321,
+    4322,
+    4323
+  ],
+  "reference": "dilated_degree_4",
+  "versions": {
+    "aeon": "1.7.0",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "numba": "0.68.1"
+  },
+  "results": {
+    "adjacent": {
+      "width": 20,
+      "alpha": 0.001,
+      "correct": 1056,
+      "accuracy": 0.8,
+      "only_this": 63,
+      "only_reference": 234
+    },
+    "raw_lags_20": {
+      "width": 20,
+      "alpha": 0.001,
+      "correct": 1200,
+      "accuracy": 0.9090909090909091,
+      "only_this": 27,
+      "only_reference": 54
+    },
+    "dilated_degree_2": {
+      "width": 50,
+      "alpha": 0.004641588833612777,
+      "correct": 1193,
+      "accuracy": 0.9037878787878788,
+      "only_this": 13,
+      "only_reference": 47
+    },
+    "dilated_degree_4": {
+      "width": 420,
+      "alpha": 46.41588833612773,
+      "correct": 1227,
+      "accuracy": 0.9295454545454546,
+      "only_this": 0,
+      "only_reference": 0
+    },
+    "dilated_pascal": {
+      "width": 372,
+      "alpha": 46.41588833612773,
+      "correct": 1228,
+      "accuracy": 0.9303030303030303,
+      "only_this": 3,
+      "only_reference": 2
+    },
+    "two_codes": {
+      "width": 420,
+      "alpha": 46.41588833612773,
+      "correct": 1227,
+      "accuracy": 0.9295454545454546,
+      "only_this": 0,
+      "only_reference": 0
+    },
+    "MiniRocket_420_seed4319": {
+      "width": 420,
+      "alpha": 215.44346900318823,
+      "correct": 1241,
+      "accuracy": 0.9401515151515152,
+      "only_this": 40,
+      "only_reference": 26
+    },
+    "MiniRocket_420_seed4320": {
+      "width": 420,
+      "alpha": 215.44346900318823,
+      "correct": 1234,
+      "accuracy": 0.9348484848484848,
+      "only_this": 36,
+      "only_reference": 29
+    },
+    "MiniRocket_420_seed4321": {
+      "width": 420,
+      "alpha": 215.44346900318823,
+      "correct": 1228,
+      "accuracy": 0.9303030303030303,
+      "only_this": 36,
+      "only_reference": 35
+    },
+    "MiniRocket_420_seed4322": {
+      "width": 420,
+      "alpha": 215.44346900318823,
+      "correct": 1236,
+      "accuracy": 0.9363636363636364,
+      "only_this": 35,
+      "only_reference": 26
+    },
+    "MiniRocket_420_seed4323": {
+      "width": 420,
+      "alpha": 215.44346900318823,
+      "correct": 1232,
+      "accuracy": 0.9333333333333333,
+      "only_this": 37,
+      "only_reference": 32
+    },
+    "Rocket_210_seed4319": {
+      "width": 420,
+      "alpha": 215.44346900318823,
+      "correct": 1234,
+      "accuracy": 0.9348484848484848,
+      "only_this": 47,
+      "only_reference": 40
+    },
+    "Rocket_210_seed4320": {
+      "width": 420,
+      "alpha": 215.44346900318823,
+      "correct": 1228,
+      "accuracy": 0.9303030303030303,
+      "only_this": 36,
+      "only_reference": 35
+    },
+    "Rocket_210_seed4321": {
+      "width": 420,
+      "alpha": 215.44346900318823,
+      "correct": 1228,
+      "accuracy": 0.9303030303030303,
+      "only_this": 38,
+      "only_reference": 37
+    },
+    "Rocket_210_seed4322": {
+      "width": 420,
+      "alpha": 215.44346900318823,
+      "correct": 1234,
+      "accuracy": 0.9348484848484848,
+      "only_this": 47,
+      "only_reference": 40
+    },
+    "Rocket_210_seed4323": {
+      "width": 420,
+      "alpha": 46.41588833612773,
+      "correct": 1230,
+      "accuracy": 0.9318181818181818,
+      "only_this": 38,
+      "only_reference": 35
+    }
+  }
+}

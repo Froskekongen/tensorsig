@@ -1,0 +1,213 @@
+{
+  "train": 3601,
+  "test": 1320,
+  "states": 420,
+  "single_block_features": 420,
+  "radius": 0.95,
+  "versions": {
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1"
+  },
+  "moments": {
+    "width": 420,
+    "alpha": 46.41588833612773,
+    "correct": 1227,
+    "accuracy": 0.9295454545454546
+  },
+  "average_over_seeds": {
+    "last": {
+      "mean": 0.6022727272727272,
+      "low": 0.5962121212121212,
+      "high": 0.6098484848484849
+    },
+    "mean": {
+      "mean": 0.9207070707070706,
+      "low": 0.9166666666666666,
+      "high": 0.925
+    },
+    "mean_square": {
+      "mean": 0.9207070707070707,
+      "low": 0.918939393939394,
+      "high": 0.921969696969697
+    },
+    "mean_and_square": {
+      "mean": 0.922979797979798,
+      "low": 0.921969696969697,
+      "high": 0.9242424242424242
+    },
+    "all_means_and_squares": {
+      "mean": 0.9242424242424243,
+      "low": 0.9227272727272727,
+      "high": 0.9257575757575758
+    },
+    "pooled_plus_moments": {
+      "mean": 0.9371212121212121,
+      "low": 0.9363636363636364,
+      "high": 0.9378787878787879
+    }
+  },
+  "runs": [
+    {
+      "seed": 4319,
+      "max_abs_check_error": 8.148636973237533e-07,
+      "scores": {
+        "last": {
+          "width": 420,
+          "alpha": 2.154434690031882,
+          "correct": 793,
+          "accuracy": 0.6007575757575757,
+          "only_model": 42,
+          "only_moments": 476
+        },
+        "mean": {
+          "width": 420,
+          "alpha": 0.021544346900318832,
+          "correct": 1215,
+          "accuracy": 0.9204545454545454,
+          "only_model": 35,
+          "only_moments": 47
+        },
+        "mean_square": {
+          "width": 420,
+          "alpha": 0.1,
+          "correct": 1213,
+          "accuracy": 0.918939393939394,
+          "only_model": 36,
+          "only_moments": 50
+        },
+        "mean_and_square": {
+          "width": 420,
+          "alpha": 0.1,
+          "correct": 1218,
+          "accuracy": 0.9227272727272727,
+          "only_model": 37,
+          "only_moments": 46
+        },
+        "all_means_and_squares": {
+          "width": 840,
+          "alpha": 0.46415888336127775,
+          "correct": 1218,
+          "accuracy": 0.9227272727272727,
+          "only_model": 39,
+          "only_moments": 48
+        },
+        "pooled_plus_moments": {
+          "width": 840,
+          "alpha": 10.0,
+          "correct": 1237,
+          "accuracy": 0.9371212121212121,
+          "only_model": 21,
+          "only_moments": 11
+        }
+      }
+    },
+    {
+      "seed": 4320,
+      "max_abs_check_error": 7.699245890254239e-07,
+      "scores": {
+        "last": {
+          "width": 420,
+          "alpha": 0.46415888336127775,
+          "correct": 787,
+          "accuracy": 0.5962121212121212,
+          "only_model": 48,
+          "only_moments": 488
+        },
+        "mean": {
+          "width": 420,
+          "alpha": 0.021544346900318832,
+          "correct": 1210,
+          "accuracy": 0.9166666666666666,
+          "only_model": 39,
+          "only_moments": 56
+        },
+        "mean_square": {
+          "width": 420,
+          "alpha": 0.1,
+          "correct": 1217,
+          "accuracy": 0.921969696969697,
+          "only_model": 39,
+          "only_moments": 49
+        },
+        "mean_and_square": {
+          "width": 420,
+          "alpha": 0.1,
+          "correct": 1217,
+          "accuracy": 0.921969696969697,
+          "only_model": 38,
+          "only_moments": 48
+        },
+        "all_means_and_squares": {
+          "width": 840,
+          "alpha": 0.1,
+          "correct": 1222,
+          "accuracy": 0.9257575757575758,
+          "only_model": 40,
+          "only_moments": 45
+        },
+        "pooled_plus_moments": {
+          "width": 840,
+          "alpha": 2.154434690031882,
+          "correct": 1238,
+          "accuracy": 0.9378787878787879,
+          "only_model": 23,
+          "only_moments": 12
+        }
+      }
+    },
+    {
+      "seed": 4321,
+      "max_abs_check_error": 7.476087676375892e-07,
+      "scores": {
+        "last": {
+          "width": 420,
+          "alpha": 2.154434690031882,
+          "correct": 805,
+          "accuracy": 0.6098484848484849,
+          "only_model": 42,
+          "only_moments": 464
+        },
+        "mean": {
+          "width": 420,
+          "alpha": 0.021544346900318832,
+          "correct": 1221,
+          "accuracy": 0.925,
+          "only_model": 39,
+          "only_moments": 45
+        },
+        "mean_square": {
+          "width": 420,
+          "alpha": 0.1,
+          "correct": 1216,
+          "accuracy": 0.9212121212121213,
+          "only_model": 38,
+          "only_moments": 49
+        },
+        "mean_and_square": {
+          "width": 420,
+          "alpha": 0.1,
+          "correct": 1220,
+          "accuracy": 0.9242424242424242,
+          "only_model": 36,
+          "only_moments": 43
+        },
+        "all_means_and_squares": {
+          "width": 840,
+          "alpha": 0.46415888336127775,
+          "correct": 1220,
+          "accuracy": 0.9242424242424242,
+          "only_model": 38,
+          "only_moments": 45
+        },
+        "pooled_plus_moments": {
+          "width": 840,
+          "alpha": 10.0,
+          "correct": 1236,
+          "accuracy": 0.9363636363636364,
+          "only_model": 15,
+          "only_moments": 6
+        }
+      }
+    }
+  ]
+}

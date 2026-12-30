@@ -1,0 +1,211 @@
+{
+  "levels": {
+    "width": 420,
+    "alpha": 10.0,
+    "correct": 1230,
+    "accuracy": 0.9318181818181818,
+    "wider_moments": {
+      "width": 836,
+      "alpha": 46.41588833612773,
+      "correct": 1235,
+      "accuracy": 0.9356060606060606
+    },
+    "reservoir_runs": [
+      {
+        "seed": 4319,
+        "scores": {
+          "mixed": {
+            "width": 420,
+            "alpha": 0.1,
+            "correct": 1218,
+            "accuracy": 0.9227272727272727,
+            "only_here": 40,
+            "only_moments": 52
+          },
+          "wide": {
+            "width": 840,
+            "alpha": 0.46415888336127775,
+            "correct": 1218,
+            "accuracy": 0.9227272727272727,
+            "only_here": 41,
+            "only_moments": 53
+          },
+          "hybrid": {
+            "width": 840,
+            "alpha": 10.0,
+            "correct": 1235,
+            "accuracy": 0.9356060606060606,
+            "only_here": 18,
+            "only_moments": 13
+          }
+        }
+      },
+      {
+        "seed": 4320,
+        "scores": {
+          "mixed": {
+            "width": 420,
+            "alpha": 0.1,
+            "correct": 1217,
+            "accuracy": 0.921969696969697,
+            "only_here": 40,
+            "only_moments": 53
+          },
+          "wide": {
+            "width": 840,
+            "alpha": 0.1,
+            "correct": 1222,
+            "accuracy": 0.9257575757575758,
+            "only_here": 43,
+            "only_moments": 51
+          },
+          "hybrid": {
+            "width": 840,
+            "alpha": 0.46415888336127775,
+            "correct": 1236,
+            "accuracy": 0.9363636363636364,
+            "only_here": 20,
+            "only_moments": 14
+          }
+        }
+      },
+      {
+        "seed": 4321,
+        "scores": {
+          "mixed": {
+            "width": 420,
+            "alpha": 0.1,
+            "correct": 1220,
+            "accuracy": 0.9242424242424242,
+            "only_here": 38,
+            "only_moments": 48
+          },
+          "wide": {
+            "width": 840,
+            "alpha": 0.46415888336127775,
+            "correct": 1220,
+            "accuracy": 0.9242424242424242,
+            "only_here": 39,
+            "only_moments": 49
+          },
+          "hybrid": {
+            "width": 840,
+            "alpha": 2.154434690031882,
+            "correct": 1231,
+            "accuracy": 0.9325757575757576,
+            "only_here": 18,
+            "only_moments": 17
+          }
+        }
+      }
+    ]
+  },
+  "differences": {
+    "width": 420,
+    "alpha": 46.41588833612773,
+    "correct": 1227,
+    "accuracy": 0.9295454545454546,
+    "wider_moments": {
+      "width": 836,
+      "alpha": 215.44346900318823,
+      "correct": 1241,
+      "accuracy": 0.9401515151515152
+    },
+    "reservoir_runs": [
+      {
+        "seed": 4319,
+        "scores": {
+          "mixed": {
+            "width": 420,
+            "alpha": 0.021544346900318832,
+            "correct": 1232,
+            "accuracy": 0.9333333333333333,
+            "only_here": 45,
+            "only_moments": 40
+          },
+          "wide": {
+            "width": 840,
+            "alpha": 0.1,
+            "correct": 1235,
+            "accuracy": 0.9356060606060606,
+            "only_here": 45,
+            "only_moments": 37
+          },
+          "hybrid": {
+            "width": 840,
+            "alpha": 2.154434690031882,
+            "correct": 1250,
+            "accuracy": 0.946969696969697,
+            "only_here": 32,
+            "only_moments": 9
+          }
+        }
+      },
+      {
+        "seed": 4320,
+        "scores": {
+          "mixed": {
+            "width": 420,
+            "alpha": 0.021544346900318832,
+            "correct": 1225,
+            "accuracy": 0.928030303030303,
+            "only_here": 43,
+            "only_moments": 45
+          },
+          "wide": {
+            "width": 840,
+            "alpha": 0.1,
+            "correct": 1226,
+            "accuracy": 0.9287878787878788,
+            "only_here": 41,
+            "only_moments": 42
+          },
+          "hybrid": {
+            "width": 840,
+            "alpha": 0.46415888336127775,
+            "correct": 1243,
+            "accuracy": 0.9416666666666667,
+            "only_here": 33,
+            "only_moments": 17
+          }
+        }
+      },
+      {
+        "seed": 4321,
+        "scores": {
+          "mixed": {
+            "width": 420,
+            "alpha": 0.1,
+            "correct": 1228,
+            "accuracy": 0.9303030303030303,
+            "only_here": 46,
+            "only_moments": 45
+          },
+          "wide": {
+            "width": 840,
+            "alpha": 0.1,
+            "correct": 1228,
+            "accuracy": 0.9303030303030303,
+            "only_here": 46,
+            "only_moments": 45
+          },
+          "hybrid": {
+            "width": 840,
+            "alpha": 0.46415888336127775,
+            "correct": 1241,
+            "accuracy": 0.9401515151515152,
+            "only_here": 32,
+            "only_moments": 18
+          }
+        }
+      }
+    ]
+  },
+  "both_moments": {
+    "width": 840,
+    "alpha": 46.41588833612773,
+    "correct": 1239,
+    "accuracy": 0.9386363636363636
+  },
+  "difference_rms": 0.31008945682467903
+}

@@ -1,0 +1,80 @@
+{
+  "train": 3601,
+  "test": 1320,
+  "seeds": [
+    4319
+  ],
+  "reference": "MiniRocket_10000",
+  "versions": {
+    "aeon": "1.7.0",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "numba": "0.68.1"
+  },
+  "results": {
+    "adjacent": {
+      "width": 20,
+      "alpha": 0.001,
+      "correct": 1056,
+      "accuracy": 0.8,
+      "only_this": 36,
+      "only_reference": 231
+    },
+    "raw_lags_20": {
+      "width": 20,
+      "alpha": 0.001,
+      "correct": 1200,
+      "accuracy": 0.9090909090909091,
+      "only_this": 32,
+      "only_reference": 83
+    },
+    "dilated_degree_2": {
+      "width": 50,
+      "alpha": 0.004641588833612777,
+      "correct": 1193,
+      "accuracy": 0.9037878787878788,
+      "only_this": 21,
+      "only_reference": 79
+    },
+    "dilated_degree_4": {
+      "width": 420,
+      "alpha": 46.41588833612773,
+      "correct": 1227,
+      "accuracy": 0.9295454545454546,
+      "only_this": 24,
+      "only_reference": 48
+    },
+    "MiniRocket_84": {
+      "width": 84,
+      "alpha": 10.0,
+      "correct": 1099,
+      "accuracy": 0.8325757575757575,
+      "only_this": 37,
+      "only_reference": 189
+    },
+    "MiniRocket_10000": {
+      "width": 9996,
+      "alpha": 1000.0,
+      "correct": 1251,
+      "accuracy": 0.9477272727272728,
+      "only_this": 0,
+      "only_reference": 0
+    },
+    "Rocket_10": {
+      "width": 20,
+      "alpha": 46.41588833612773,
+      "correct": 918,
+      "accuracy": 0.6954545454545454,
+      "only_this": 26,
+      "only_reference": 359
+    },
+    "Rocket_10000": {
+      "width": 20000,
+      "alpha": 1000.0,
+      "correct": 1235,
+      "accuracy": 0.9356060606060606,
+      "only_this": 21,
+      "only_reference": 37
+    }
+  }
+}
