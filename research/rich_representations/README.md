@@ -18,6 +18,13 @@ what can be missing even with every smoothing scale. A
 prices the ability to select wavelets after the record is gone.
 The [five checks](enrichment.md#replay) need no downloaded data.
 
+The [UCR and UEA study](archive_panel/README.md) used
+[eight predictions fixed before fitting](archive_panel/PLAN.md).
+Replacing 168 of 420 incremental moments with the predicted measurements
+raised mean accuracy from 80.87% to 92.49% on the selected official
+splits. MiniROCKET averaged 96.92% at 420 columns. The report includes
+all competing families, paired errors, controls and seed ranges.
+
 ## Exact recoding
 
 Consider equally spaced triples of scalar increments at spacings

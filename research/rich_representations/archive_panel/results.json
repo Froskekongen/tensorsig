@@ -1,0 +1,2551 @@
+{
+  "versions": {
+    "numpy": "2.5.5",
+    "aeon": "1.7.0",
+    "numba": "0.68.1",
+    "sklearn": "1.9.1",
+    "scipy": "1.18.1",
+    "python": "3.12.13"
+  },
+  "seeds": [
+    4319,
+    4320,
+    4321,
+    4322,
+    4323
+  ],
+  "alphas": [
+    0.001,
+    0.004641588833612777,
+    0.021544346900318832,
+    0.1,
+    0.46415888336127775,
+    2.154434690031882,
+    10.0,
+    46.41588833612773,
+    215.44346900318823,
+    1000.0
+  ],
+  "datasets": [
+    {
+      "task": "BME",
+      "archive": "UCR",
+      "train": 30,
+      "test": 150,
+      "channels": 1,
+      "length": 128,
+      "classes": 3,
+      "pick": "Position",
+      "paired_p": 1.1786127629420662e-12,
+      "methods": {
+        "Poly": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 29,
+          "correct": 92,
+          "accuracy": 0.6133333333333333,
+          "vs_poly": [
+            0,
+            0
+          ],
+          "vs_pick": [
+            2,
+            49
+          ],
+          "prediction_sha256": "bf0337e1eb5379539a48cdb4fad5872dcf8522efefb5b60635c89f11761a3725"
+        },
+        "Core": {
+          "width": 252,
+          "alpha": 46.41588833612773,
+          "varying": 252,
+          "rank": 29,
+          "correct": 103,
+          "accuracy": 0.6866666666666666,
+          "vs_poly": [
+            18,
+            7
+          ],
+          "vs_pick": [
+            1,
+            37
+          ],
+          "prediction_sha256": "638d74a5e176284404178b856a77fd2bc0919b40645f65c56bd34fe225aaf5bc"
+        },
+        "LevelPoly": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 419,
+          "rank": 29,
+          "correct": 121,
+          "accuracy": 0.8066666666666666,
+          "vs_poly": [
+            38,
+            9
+          ],
+          "vs_pick": [
+            5,
+            23
+          ],
+          "prediction_sha256": "97d6f27b3c8deac46ab853d2ea4ce6897c045f9cd4173f99383f9f329df197d1"
+        },
+        "Level": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 419,
+          "rank": 29,
+          "correct": 109,
+          "accuracy": 0.7266666666666667,
+          "vs_poly": [
+            23,
+            6
+          ],
+          "vs_pick": [
+            1,
+            31
+          ],
+          "prediction_sha256": "39ba33c20857d1bf1a18558ca5afad7e28038d2e7cff9c0be14415c45a9ed630"
+        },
+        "Position": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 29,
+          "correct": 139,
+          "accuracy": 0.9266666666666666,
+          "vs_poly": [
+            49,
+            2
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "6d855e5b96de68eb84c507b8ae41909d6c08cecd4b2f261fa90f70a85a8b38e4"
+        },
+        "Excursion": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 412,
+          "rank": 29,
+          "correct": 109,
+          "accuracy": 0.7266666666666667,
+          "vs_poly": [
+            25,
+            8
+          ],
+          "vs_pick": [
+            2,
+            32
+          ],
+          "prediction_sha256": "a30939d2dd2e6655d6452091e067b47f5296793d4c1c3a228d681e15806d4a40"
+        },
+        "Envelope": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 29,
+          "correct": 143,
+          "accuracy": 0.9533333333333334,
+          "vs_poly": [
+            51,
+            0
+          ],
+          "vs_pick": [
+            9,
+            5
+          ],
+          "prediction_sha256": "24739c6533175dcbf181ef2eaf8623ec4c813864d0a21caf7f34187a2604b843"
+        },
+        "Mini420_4319": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 415,
+          "rank": 29,
+          "correct": 149,
+          "accuracy": 0.9933333333333333,
+          "vs_poly": [
+            58,
+            1
+          ],
+          "vs_pick": [
+            11,
+            1
+          ],
+          "prediction_sha256": "38657218ec630a6a1e2e3d0c2d8f53e9329df9b769b800f2c0cdd21c9d734504"
+        },
+        "Mini420_4320": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 415,
+          "rank": 29,
+          "correct": 150,
+          "accuracy": 1.0,
+          "vs_poly": [
+            58,
+            0
+          ],
+          "vs_pick": [
+            11,
+            0
+          ],
+          "prediction_sha256": "1ea14164e91e633162946aa6cc05c89f6f2707edcb7c18a9cac6d88cec875e78"
+        },
+        "Mini420_4321": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 418,
+          "rank": 29,
+          "correct": 149,
+          "accuracy": 0.9933333333333333,
+          "vs_poly": [
+            58,
+            1
+          ],
+          "vs_pick": [
+            11,
+            1
+          ],
+          "prediction_sha256": "38657218ec630a6a1e2e3d0c2d8f53e9329df9b769b800f2c0cdd21c9d734504"
+        },
+        "Mini420_4322": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 415,
+          "rank": 29,
+          "correct": 150,
+          "accuracy": 1.0,
+          "vs_poly": [
+            58,
+            0
+          ],
+          "vs_pick": [
+            11,
+            0
+          ],
+          "prediction_sha256": "1ea14164e91e633162946aa6cc05c89f6f2707edcb7c18a9cac6d88cec875e78"
+        },
+        "Mini420_4323": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 415,
+          "rank": 29,
+          "correct": 149,
+          "accuracy": 0.9933333333333333,
+          "vs_poly": [
+            58,
+            1
+          ],
+          "vs_pick": [
+            11,
+            1
+          ],
+          "prediction_sha256": "38657218ec630a6a1e2e3d0c2d8f53e9329df9b769b800f2c0cdd21c9d734504"
+        },
+        "Mini9996_4319": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9960,
+          "correct": 150,
+          "accuracy": 1.0,
+          "vs_poly": [
+            58,
+            0
+          ],
+          "vs_pick": [
+            11,
+            0
+          ],
+          "prediction_sha256": "1ea14164e91e633162946aa6cc05c89f6f2707edcb7c18a9cac6d88cec875e78"
+        },
+        "Mini9996_4320": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9970,
+          "correct": 150,
+          "accuracy": 1.0,
+          "vs_poly": [
+            58,
+            0
+          ],
+          "vs_pick": [
+            11,
+            0
+          ],
+          "prediction_sha256": "1ea14164e91e633162946aa6cc05c89f6f2707edcb7c18a9cac6d88cec875e78"
+        },
+        "Mini9996_4321": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9964,
+          "correct": 150,
+          "accuracy": 1.0,
+          "vs_poly": [
+            58,
+            0
+          ],
+          "vs_pick": [
+            11,
+            0
+          ],
+          "prediction_sha256": "1ea14164e91e633162946aa6cc05c89f6f2707edcb7c18a9cac6d88cec875e78"
+        },
+        "Mini9996_4322": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9974,
+          "correct": 150,
+          "accuracy": 1.0,
+          "vs_poly": [
+            58,
+            0
+          ],
+          "vs_pick": [
+            11,
+            0
+          ],
+          "prediction_sha256": "1ea14164e91e633162946aa6cc05c89f6f2707edcb7c18a9cac6d88cec875e78"
+        },
+        "Mini9996_4323": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9964,
+          "correct": 150,
+          "accuracy": 1.0,
+          "vs_poly": [
+            58,
+            0
+          ],
+          "vs_pick": [
+            11,
+            0
+          ],
+          "prediction_sha256": "1ea14164e91e633162946aa6cc05c89f6f2707edcb7c18a9cac6d88cec875e78"
+        }
+      },
+      "holm_p": 7.071676577652397e-12
+    },
+    {
+      "task": "UMD",
+      "archive": "UCR",
+      "train": 36,
+      "test": 144,
+      "channels": 1,
+      "length": 150,
+      "classes": 3,
+      "pick": "Excursion",
+      "paired_p": 1.0,
+      "methods": {
+        "Poly": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 420,
+          "rank": 34,
+          "correct": 133,
+          "accuracy": 0.9236111111111112,
+          "vs_poly": [
+            0,
+            0
+          ],
+          "vs_pick": [
+            3,
+            3
+          ],
+          "prediction_sha256": "3fee73427d6996b04e9bac109aa60eec09e7738e178d149fdc6cd5acd5acf06f"
+        },
+        "Core": {
+          "width": 252,
+          "alpha": 46.41588833612773,
+          "varying": 252,
+          "rank": 34,
+          "correct": 134,
+          "accuracy": 0.9305555555555556,
+          "vs_poly": [
+            3,
+            2
+          ],
+          "vs_pick": [
+            3,
+            2
+          ],
+          "prediction_sha256": "43b4123add762cf673768ace957e5babde147926616c91477292918ad28c4517"
+        },
+        "LevelPoly": {
+          "width": 420,
+          "alpha": 1000.0,
+          "varying": 419,
+          "rank": 34,
+          "correct": 83,
+          "accuracy": 0.5763888888888888,
+          "vs_poly": [
+            6,
+            56
+          ],
+          "vs_pick": [
+            4,
+            54
+          ],
+          "prediction_sha256": "0453e0594168ccfd68be75a4b9aaf0cebd4ae1df2f9e7723fbdc0a3d9d281492"
+        },
+        "Level": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 419,
+          "rank": 34,
+          "correct": 136,
+          "accuracy": 0.9444444444444444,
+          "vs_poly": [
+            4,
+            1
+          ],
+          "vs_pick": [
+            4,
+            1
+          ],
+          "prediction_sha256": "2a76d06a69a28b19f9c475755ba31c262374c20b0c52f3261cb3aeb437267393"
+        },
+        "Position": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 420,
+          "rank": 34,
+          "correct": 137,
+          "accuracy": 0.9513888888888888,
+          "vs_poly": [
+            5,
+            1
+          ],
+          "vs_pick": [
+            5,
+            1
+          ],
+          "prediction_sha256": "b3260940d8118f58cf5145decb3b2cc1e6087f0f0ceade55d792e187d6478377"
+        },
+        "Excursion": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 412,
+          "rank": 34,
+          "correct": 133,
+          "accuracy": 0.9236111111111112,
+          "vs_poly": [
+            3,
+            3
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "564d6d76e85a91488903b2ee5480740819d1318a65a61c06c550055fa223c76c"
+        },
+        "Envelope": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 34,
+          "correct": 135,
+          "accuracy": 0.9375,
+          "vs_poly": [
+            4,
+            2
+          ],
+          "vs_pick": [
+            3,
+            1
+          ],
+          "prediction_sha256": "4ed74cbe057af7225ba8be75f278b34ee3390808a66eb1a62abe99ac00c8e748"
+        },
+        "Mini420_4319": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 417,
+          "rank": 34,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        },
+        "Mini420_4320": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 413,
+          "rank": 34,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        },
+        "Mini420_4321": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 416,
+          "rank": 34,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        },
+        "Mini420_4322": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 416,
+          "rank": 34,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        },
+        "Mini420_4323": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 416,
+          "rank": 34,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        },
+        "Mini9996_4319": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9981,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        },
+        "Mini9996_4320": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9980,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        },
+        "Mini9996_4321": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9979,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        },
+        "Mini9996_4322": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9984,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        },
+        "Mini9996_4323": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9984,
+          "correct": 143,
+          "accuracy": 0.9930555555555556,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            10,
+            0
+          ],
+          "prediction_sha256": "576fe5d9992d70b14320a0e3c0f4e58131fc25de03c79a36fab6bcb87b2aadd6"
+        }
+      },
+      "holm_p": 1.0
+    },
+    {
+      "task": "PowerCons",
+      "archive": "UCR",
+      "train": 180,
+      "test": 180,
+      "channels": 1,
+      "length": 144,
+      "classes": 2,
+      "pick": "Position",
+      "paired_p": 0.0011932429624721408,
+      "methods": {
+        "Poly": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 144,
+          "correct": 146,
+          "accuracy": 0.8111111111111111,
+          "vs_poly": [
+            0,
+            0
+          ],
+          "vs_pick": [
+            8,
+            28
+          ],
+          "prediction_sha256": "863ab2bc48218e5a5ed8d52dba12438337529a917c50b9a5286f6142819c6dc9"
+        },
+        "Core": {
+          "width": 252,
+          "alpha": 46.41588833612773,
+          "varying": 252,
+          "rank": 144,
+          "correct": 142,
+          "accuracy": 0.7888888888888889,
+          "vs_poly": [
+            7,
+            11
+          ],
+          "vs_pick": [
+            3,
+            27
+          ],
+          "prediction_sha256": "92dec395fbf8b32378c7f506c2206a7cdc4cddfbd32f524a08c8f9c7e444c309"
+        },
+        "LevelPoly": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 419,
+          "rank": 144,
+          "correct": 156,
+          "accuracy": 0.8666666666666667,
+          "vs_poly": [
+            22,
+            12
+          ],
+          "vs_pick": [
+            12,
+            22
+          ],
+          "prediction_sha256": "2de47c9c2d9d2816371096887119c43da02a0c170739bf11b3cb1cf1d000334d"
+        },
+        "Level": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 419,
+          "rank": 144,
+          "correct": 148,
+          "accuracy": 0.8222222222222222,
+          "vs_poly": [
+            11,
+            9
+          ],
+          "vs_pick": [
+            5,
+            23
+          ],
+          "prediction_sha256": "41cd1f2d5f1dd44e8df0de00d2e18fec471ffd02208c5b6ff68c56779087f7c0"
+        },
+        "Position": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 144,
+          "correct": 166,
+          "accuracy": 0.9222222222222223,
+          "vs_poly": [
+            28,
+            8
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "65f74b51ef3edf59d3c07cb9475d57ef77b77a25b387d850f6cc6b27ff5a4ff3"
+        },
+        "Excursion": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 144,
+          "correct": 158,
+          "accuracy": 0.8777777777777778,
+          "vs_poly": [
+            17,
+            5
+          ],
+          "vs_pick": [
+            6,
+            14
+          ],
+          "prediction_sha256": "a7b9edf694d84fad0f7f38ddaecea580f32b7d2806282547a9c6a2c741d78715"
+        },
+        "Envelope": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 144,
+          "correct": 156,
+          "accuracy": 0.8666666666666667,
+          "vs_poly": [
+            18,
+            8
+          ],
+          "vs_pick": [
+            6,
+            16
+          ],
+          "prediction_sha256": "fc0420790dcfb47a0456d47a15150cc931e74abf106e639b94d62537fb62d518"
+        },
+        "Mini420_4319": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 144,
+          "correct": 178,
+          "accuracy": 0.9888888888888889,
+          "vs_poly": [
+            32,
+            0
+          ],
+          "vs_pick": [
+            14,
+            2
+          ],
+          "prediction_sha256": "cccf58452f44ab183378a077fa6514a823ce11f53298a8b2112f15f5b9ceca33"
+        },
+        "Mini420_4320": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 144,
+          "correct": 174,
+          "accuracy": 0.9666666666666667,
+          "vs_poly": [
+            30,
+            2
+          ],
+          "vs_pick": [
+            12,
+            4
+          ],
+          "prediction_sha256": "8ee5e99cfa475ae56658d913a0c1f12c12114fd8f9e6de0188098485cac72aab"
+        },
+        "Mini420_4321": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 144,
+          "correct": 178,
+          "accuracy": 0.9888888888888889,
+          "vs_poly": [
+            32,
+            0
+          ],
+          "vs_pick": [
+            14,
+            2
+          ],
+          "prediction_sha256": "cccf58452f44ab183378a077fa6514a823ce11f53298a8b2112f15f5b9ceca33"
+        },
+        "Mini420_4322": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 420,
+          "rank": 144,
+          "correct": 173,
+          "accuracy": 0.9611111111111111,
+          "vs_poly": [
+            30,
+            3
+          ],
+          "vs_pick": [
+            12,
+            5
+          ],
+          "prediction_sha256": "0f2a01ee7ef8e080d6eac2cedc20c3ecc59b1d049df028dde939b3a09516170b"
+        },
+        "Mini420_4323": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 144,
+          "correct": 178,
+          "accuracy": 0.9888888888888889,
+          "vs_poly": [
+            32,
+            0
+          ],
+          "vs_pick": [
+            14,
+            2
+          ],
+          "prediction_sha256": "cccf58452f44ab183378a077fa6514a823ce11f53298a8b2112f15f5b9ceca33"
+        },
+        "Mini9996_4319": {
+          "width": 9996,
+          "alpha": 215.44346900318823,
+          "varying": 9987,
+          "correct": 179,
+          "accuracy": 0.9944444444444445,
+          "vs_poly": [
+            33,
+            0
+          ],
+          "vs_pick": [
+            14,
+            1
+          ],
+          "prediction_sha256": "8770d52d5db3e0035aa4d98c5eda383c7aa971c40f21d8bf77ce21f200060d51"
+        },
+        "Mini9996_4320": {
+          "width": 9996,
+          "alpha": 215.44346900318823,
+          "varying": 9989,
+          "correct": 179,
+          "accuracy": 0.9944444444444445,
+          "vs_poly": [
+            33,
+            0
+          ],
+          "vs_pick": [
+            14,
+            1
+          ],
+          "prediction_sha256": "8770d52d5db3e0035aa4d98c5eda383c7aa971c40f21d8bf77ce21f200060d51"
+        },
+        "Mini9996_4321": {
+          "width": 9996,
+          "alpha": 215.44346900318823,
+          "varying": 9989,
+          "correct": 179,
+          "accuracy": 0.9944444444444445,
+          "vs_poly": [
+            33,
+            0
+          ],
+          "vs_pick": [
+            14,
+            1
+          ],
+          "prediction_sha256": "8770d52d5db3e0035aa4d98c5eda383c7aa971c40f21d8bf77ce21f200060d51"
+        },
+        "Mini9996_4322": {
+          "width": 9996,
+          "alpha": 215.44346900318823,
+          "varying": 9989,
+          "correct": 179,
+          "accuracy": 0.9944444444444445,
+          "vs_poly": [
+            33,
+            0
+          ],
+          "vs_pick": [
+            14,
+            1
+          ],
+          "prediction_sha256": "8770d52d5db3e0035aa4d98c5eda383c7aa971c40f21d8bf77ce21f200060d51"
+        },
+        "Mini9996_4323": {
+          "width": 9996,
+          "alpha": 215.44346900318823,
+          "varying": 9990,
+          "correct": 178,
+          "accuracy": 0.9888888888888889,
+          "vs_poly": [
+            32,
+            0
+          ],
+          "vs_pick": [
+            14,
+            2
+          ],
+          "prediction_sha256": "cccf58452f44ab183378a077fa6514a823ce11f53298a8b2112f15f5b9ceca33"
+        }
+      },
+      "holm_p": 0.005966214812360704
+    },
+    {
+      "task": "FreezerRegularTrain",
+      "archive": "UCR",
+      "train": 150,
+      "test": 2850,
+      "channels": 1,
+      "length": 301,
+      "classes": 2,
+      "pick": "Excursion",
+      "paired_p": 2.1308256829615933e-29,
+      "methods": {
+        "Poly": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 149,
+          "correct": 2655,
+          "accuracy": 0.9315789473684211,
+          "vs_poly": [
+            0,
+            0
+          ],
+          "vs_pick": [
+            25,
+            177
+          ],
+          "prediction_sha256": "2ac71fbc3cc139bb3387e957f3b290271d2eff9d12f917806ca1a0c1c83c9aa1"
+        },
+        "Core": {
+          "width": 252,
+          "alpha": 215.44346900318823,
+          "varying": 252,
+          "rank": 149,
+          "correct": 2709,
+          "accuracy": 0.9505263157894737,
+          "vs_poly": [
+            105,
+            51
+          ],
+          "vs_pick": [
+            26,
+            124
+          ],
+          "prediction_sha256": "b50f0398ac6986441515ee99c60771b853a4cf5b355ff9c4eb62318efa9682c0"
+        },
+        "LevelPoly": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 419,
+          "rank": 149,
+          "correct": 2837,
+          "accuracy": 0.9954385964912281,
+          "vs_poly": [
+            190,
+            8
+          ],
+          "vs_pick": [
+            38,
+            8
+          ],
+          "prediction_sha256": "5f6bacf4ed97a58cf6cadf1b199c3770c88d72e08ee4b62e8e48255a3d01c5cf"
+        },
+        "Level": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 419,
+          "rank": 149,
+          "correct": 2759,
+          "accuracy": 0.9680701754385965,
+          "vs_poly": [
+            140,
+            36
+          ],
+          "vs_pick": [
+            19,
+            67
+          ],
+          "prediction_sha256": "8af2bda20b7344114ee650bd03c74b9838a46ee3a0cbcf2dad0f766d696cc174"
+        },
+        "Position": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 149,
+          "correct": 2780,
+          "accuracy": 0.9754385964912281,
+          "vs_poly": [
+            157,
+            32
+          ],
+          "vs_pick": [
+            20,
+            47
+          ],
+          "prediction_sha256": "0d5214b4860ca11d6826526f1ec1e8ab20fdc223aaf752c4b4fe63be21e99d43"
+        },
+        "Excursion": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 149,
+          "correct": 2807,
+          "accuracy": 0.9849122807017544,
+          "vs_poly": [
+            177,
+            25
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "a8249eb2f5b359b90da6c490079dcbc804ce4a172fd333ad2fe3f115da2ca234"
+        },
+        "Envelope": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 149,
+          "correct": 2837,
+          "accuracy": 0.9954385964912281,
+          "vs_poly": [
+            186,
+            4
+          ],
+          "vs_pick": [
+            30,
+            0
+          ],
+          "prediction_sha256": "965c7c4a0f5770d57240bd0271e889d77f418790e98170b982be8d1c469ec95c"
+        },
+        "Mini420_4319": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 401,
+          "rank": 149,
+          "correct": 2848,
+          "accuracy": 0.9992982456140351,
+          "vs_poly": [
+            194,
+            1
+          ],
+          "vs_pick": [
+            41,
+            0
+          ],
+          "prediction_sha256": "b734fcf481e2c04b15a42045bd6fd0726be4a905389fd568da7ec1a22ab5b35c"
+        },
+        "Mini420_4320": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 407,
+          "rank": 149,
+          "correct": 2848,
+          "accuracy": 0.9992982456140351,
+          "vs_poly": [
+            194,
+            1
+          ],
+          "vs_pick": [
+            41,
+            0
+          ],
+          "prediction_sha256": "b734fcf481e2c04b15a42045bd6fd0726be4a905389fd568da7ec1a22ab5b35c"
+        },
+        "Mini420_4321": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 403,
+          "rank": 149,
+          "correct": 2848,
+          "accuracy": 0.9992982456140351,
+          "vs_poly": [
+            194,
+            1
+          ],
+          "vs_pick": [
+            41,
+            0
+          ],
+          "prediction_sha256": "b734fcf481e2c04b15a42045bd6fd0726be4a905389fd568da7ec1a22ab5b35c"
+        },
+        "Mini420_4322": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 402,
+          "rank": 149,
+          "correct": 2849,
+          "accuracy": 0.9996491228070176,
+          "vs_poly": [
+            194,
+            0
+          ],
+          "vs_pick": [
+            42,
+            0
+          ],
+          "prediction_sha256": "20aa5b41e814d4c78aec14399771078b084463568036068c1fa3ab689edba06c"
+        },
+        "Mini420_4323": {
+          "width": 420,
+          "alpha": 2.154434690031882,
+          "varying": 404,
+          "rank": 149,
+          "correct": 2845,
+          "accuracy": 0.9982456140350877,
+          "vs_poly": [
+            192,
+            2
+          ],
+          "vs_pick": [
+            41,
+            3
+          ],
+          "prediction_sha256": "ddac83aa8fa16ab8514180b40b42d1969032043be74cbef02da1dcb3e0f688e0"
+        },
+        "Mini9996_4319": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9911,
+          "correct": 2848,
+          "accuracy": 0.9992982456140351,
+          "vs_poly": [
+            194,
+            1
+          ],
+          "vs_pick": [
+            41,
+            0
+          ],
+          "prediction_sha256": "b734fcf481e2c04b15a42045bd6fd0726be4a905389fd568da7ec1a22ab5b35c"
+        },
+        "Mini9996_4320": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9897,
+          "correct": 2849,
+          "accuracy": 0.9996491228070176,
+          "vs_poly": [
+            194,
+            0
+          ],
+          "vs_pick": [
+            42,
+            0
+          ],
+          "prediction_sha256": "20aa5b41e814d4c78aec14399771078b084463568036068c1fa3ab689edba06c"
+        },
+        "Mini9996_4321": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9894,
+          "correct": 2849,
+          "accuracy": 0.9996491228070176,
+          "vs_poly": [
+            194,
+            0
+          ],
+          "vs_pick": [
+            42,
+            0
+          ],
+          "prediction_sha256": "20aa5b41e814d4c78aec14399771078b084463568036068c1fa3ab689edba06c"
+        },
+        "Mini9996_4322": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9897,
+          "correct": 2849,
+          "accuracy": 0.9996491228070176,
+          "vs_poly": [
+            194,
+            0
+          ],
+          "vs_pick": [
+            42,
+            0
+          ],
+          "prediction_sha256": "20aa5b41e814d4c78aec14399771078b084463568036068c1fa3ab689edba06c"
+        },
+        "Mini9996_4323": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9897,
+          "correct": 2848,
+          "accuracy": 0.9992982456140351,
+          "vs_poly": [
+            194,
+            1
+          ],
+          "vs_pick": [
+            41,
+            0
+          ],
+          "prediction_sha256": "b734fcf481e2c04b15a42045bd6fd0726be4a905389fd568da7ec1a22ab5b35c"
+        }
+      },
+      "holm_p": 1.7046605463692746e-28
+    },
+    {
+      "task": "BasicMotions",
+      "archive": "UEA",
+      "train": 40,
+      "test": 40,
+      "channels": 6,
+      "length": 100,
+      "classes": 4,
+      "pick": "Envelope",
+      "paired_p": 0.0625,
+      "methods": {
+        "Poly": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 39,
+          "correct": 35,
+          "accuracy": 0.875,
+          "vs_poly": [
+            0,
+            0
+          ],
+          "vs_pick": [
+            0,
+            5
+          ],
+          "prediction_sha256": "24b79125746c3c81796186d7aa45465f22eaac3a192f511b27074d9a1a915632"
+        },
+        "Core": {
+          "width": 252,
+          "alpha": 215.44346900318823,
+          "varying": 252,
+          "rank": 39,
+          "correct": 33,
+          "accuracy": 0.825,
+          "vs_poly": [
+            0,
+            2
+          ],
+          "vs_pick": [
+            0,
+            7
+          ],
+          "prediction_sha256": "e37b1d427404971c876238501a58d76d92f131ecc58569d2fde4439356ff3fba"
+        },
+        "LevelPoly": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 414,
+          "rank": 39,
+          "correct": 39,
+          "accuracy": 0.975,
+          "vs_poly": [
+            4,
+            0
+          ],
+          "vs_pick": [
+            0,
+            1
+          ],
+          "prediction_sha256": "edaa2a2969c5f9a1fc77506b4526c20602b7f1fa7739be0e75ca690e9ee89785"
+        },
+        "Level": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 414,
+          "rank": 39,
+          "correct": 39,
+          "accuracy": 0.975,
+          "vs_poly": [
+            4,
+            0
+          ],
+          "vs_pick": [
+            0,
+            1
+          ],
+          "prediction_sha256": "edaa2a2969c5f9a1fc77506b4526c20602b7f1fa7739be0e75ca690e9ee89785"
+        },
+        "Position": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 39,
+          "correct": 37,
+          "accuracy": 0.925,
+          "vs_poly": [
+            3,
+            1
+          ],
+          "vs_pick": [
+            0,
+            3
+          ],
+          "prediction_sha256": "801e5961535721053a015363d817b352436fbd94b9431c45dc24e8101c0235c0"
+        },
+        "Excursion": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 420,
+          "rank": 39,
+          "correct": 38,
+          "accuracy": 0.95,
+          "vs_poly": [
+            4,
+            1
+          ],
+          "vs_pick": [
+            0,
+            2
+          ],
+          "prediction_sha256": "f0be63577961c8bb75dda50be5051355eb9eb799cbc16f8c54c5348361ae5939"
+        },
+        "Envelope": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 39,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Orientation": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 39,
+          "correct": 38,
+          "accuracy": 0.95,
+          "vs_poly": [
+            4,
+            1
+          ],
+          "vs_pick": [
+            0,
+            2
+          ],
+          "prediction_sha256": "9092b32eb83292c4d4926adaf48aa4381ea98e8e928d133b63903bc066b7a170"
+        },
+        "Symmetric": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 39,
+          "correct": 39,
+          "accuracy": 0.975,
+          "vs_poly": [
+            4,
+            0
+          ],
+          "vs_pick": [
+            0,
+            1
+          ],
+          "prediction_sha256": "8d87db10ef650e9e7a35072459c1b45230e9ae50c1a7ad322deb9bc3a12e9e70"
+        },
+        "Mini420_4319": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 420,
+          "rank": 39,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Mini420_4320": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 418,
+          "rank": 39,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Mini420_4321": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 420,
+          "rank": 39,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Mini420_4322": {
+          "width": 420,
+          "alpha": 0.001,
+          "varying": 420,
+          "rank": 39,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Mini420_4323": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 420,
+          "rank": 39,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Mini9996_4319": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9995,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Mini9996_4320": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9995,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Mini9996_4321": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9994,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Mini9996_4322": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9995,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        },
+        "Mini9996_4323": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9995,
+          "correct": 40,
+          "accuracy": 1.0,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "11e36cb0c96d73ad7831aea944955860795a4af8046912034354465d9b172da0"
+        }
+      },
+      "holm_p": 0.1875
+    },
+    {
+      "task": "Epilepsy",
+      "archive": "UEA",
+      "train": 137,
+      "test": 138,
+      "channels": 3,
+      "length": 206,
+      "classes": 4,
+      "pick": "Envelope",
+      "paired_p": 0.0625,
+      "methods": {
+        "Poly": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 128,
+          "accuracy": 0.927536231884058,
+          "vs_poly": [
+            0,
+            0
+          ],
+          "vs_pick": [
+            0,
+            5
+          ],
+          "prediction_sha256": "475dc5d8a1b7c7983797f231d3305644112f20df91411dff90b3dcac78cc62e7"
+        },
+        "Core": {
+          "width": 252,
+          "alpha": 10.0,
+          "varying": 252,
+          "rank": 135,
+          "correct": 128,
+          "accuracy": 0.927536231884058,
+          "vs_poly": [
+            1,
+            1
+          ],
+          "vs_pick": [
+            0,
+            5
+          ],
+          "prediction_sha256": "25276f2846b4c247b8823b9726d5b0f7fc720fa5b122649f8fbc868931fdad94"
+        },
+        "LevelPoly": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 417,
+          "rank": 135,
+          "correct": 129,
+          "accuracy": 0.9347826086956522,
+          "vs_poly": [
+            4,
+            3
+          ],
+          "vs_pick": [
+            1,
+            5
+          ],
+          "prediction_sha256": "667e3a8f4266b80f08642794782fad97587dee3e085857ac6578fcb08e8297d4"
+        },
+        "Level": {
+          "width": 420,
+          "alpha": 10.0,
+          "varying": 417,
+          "rank": 135,
+          "correct": 132,
+          "accuracy": 0.9565217391304348,
+          "vs_poly": [
+            4,
+            0
+          ],
+          "vs_pick": [
+            1,
+            2
+          ],
+          "prediction_sha256": "8097bedf9f3ac0e4356a3b2cf962f3add144a64cc6e977ee5181517823c5bf37"
+        },
+        "Position": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 135,
+          "correct": 120,
+          "accuracy": 0.8695652173913043,
+          "vs_poly": [
+            1,
+            9
+          ],
+          "vs_pick": [
+            0,
+            13
+          ],
+          "prediction_sha256": "f7d1f266c78ecb8366aa5bf7670e7a5fab6357cdfdb84f29c49a251eecde3abc"
+        },
+        "Excursion": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 129,
+          "accuracy": 0.9347826086956522,
+          "vs_poly": [
+            3,
+            2
+          ],
+          "vs_pick": [
+            0,
+            4
+          ],
+          "prediction_sha256": "0e30d97d6b52c4c2f35e69ec3567091de9fa1e9fcbb3abca5d304fbf544c9fd9"
+        },
+        "Envelope": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 133,
+          "accuracy": 0.9637681159420289,
+          "vs_poly": [
+            5,
+            0
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "5e26dd752bbeafe1e27338c6a408a86f9adbd383013c0cd27e6dd1e0e0ea204b"
+        },
+        "Orientation": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 121,
+          "accuracy": 0.8768115942028986,
+          "vs_poly": [
+            1,
+            8
+          ],
+          "vs_pick": [
+            0,
+            12
+          ],
+          "prediction_sha256": "154c0739bd94356c5bf4e33b7b8c816cac09d598e8f29c181686672f07739c55"
+        },
+        "Symmetric": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 127,
+          "accuracy": 0.9202898550724637,
+          "vs_poly": [
+            0,
+            1
+          ],
+          "vs_pick": [
+            0,
+            6
+          ],
+          "prediction_sha256": "02798e8a56d3892400c63ab3ca301d937bb8a5d051968bbb8ed4b26a2a03574b"
+        },
+        "Mini420_4319": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 138,
+          "accuracy": 1.0,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            5,
+            0
+          ],
+          "prediction_sha256": "e439b13f1892d9507f9214a2f656083c8d00118b0170243bfa103a04411c3605"
+        },
+        "Mini420_4320": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 137,
+          "accuracy": 0.9927536231884058,
+          "vs_poly": [
+            10,
+            1
+          ],
+          "vs_pick": [
+            5,
+            1
+          ],
+          "prediction_sha256": "e7ed2cb225dfc8de9c6048679a0f613af8265bd271540c4b44ad8996495824d3"
+        },
+        "Mini420_4321": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 138,
+          "accuracy": 1.0,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            5,
+            0
+          ],
+          "prediction_sha256": "e439b13f1892d9507f9214a2f656083c8d00118b0170243bfa103a04411c3605"
+        },
+        "Mini420_4322": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 138,
+          "accuracy": 1.0,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            5,
+            0
+          ],
+          "prediction_sha256": "e439b13f1892d9507f9214a2f656083c8d00118b0170243bfa103a04411c3605"
+        },
+        "Mini420_4323": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 135,
+          "correct": 138,
+          "accuracy": 1.0,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            5,
+            0
+          ],
+          "prediction_sha256": "e439b13f1892d9507f9214a2f656083c8d00118b0170243bfa103a04411c3605"
+        },
+        "Mini9996_4319": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9996,
+          "correct": 138,
+          "accuracy": 1.0,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            5,
+            0
+          ],
+          "prediction_sha256": "e439b13f1892d9507f9214a2f656083c8d00118b0170243bfa103a04411c3605"
+        },
+        "Mini9996_4320": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9994,
+          "correct": 138,
+          "accuracy": 1.0,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            5,
+            0
+          ],
+          "prediction_sha256": "e439b13f1892d9507f9214a2f656083c8d00118b0170243bfa103a04411c3605"
+        },
+        "Mini9996_4321": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9995,
+          "correct": 138,
+          "accuracy": 1.0,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            5,
+            0
+          ],
+          "prediction_sha256": "e439b13f1892d9507f9214a2f656083c8d00118b0170243bfa103a04411c3605"
+        },
+        "Mini9996_4322": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9995,
+          "correct": 138,
+          "accuracy": 1.0,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            5,
+            0
+          ],
+          "prediction_sha256": "e439b13f1892d9507f9214a2f656083c8d00118b0170243bfa103a04411c3605"
+        },
+        "Mini9996_4323": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9996,
+          "correct": 138,
+          "accuracy": 1.0,
+          "vs_poly": [
+            10,
+            0
+          ],
+          "vs_pick": [
+            5,
+            0
+          ],
+          "prediction_sha256": "e439b13f1892d9507f9214a2f656083c8d00118b0170243bfa103a04411c3605"
+        }
+      },
+      "holm_p": 0.1875
+    },
+    {
+      "task": "RacketSports",
+      "archive": "UEA",
+      "train": 151,
+      "test": 152,
+      "channels": 6,
+      "length": 30,
+      "classes": 4,
+      "pick": "Orientation",
+      "paired_p": 0.04138946533203125,
+      "methods": {
+        "Poly": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 150,
+          "correct": 114,
+          "accuracy": 0.75,
+          "vs_poly": [
+            0,
+            0
+          ],
+          "vs_pick": [
+            5,
+            15
+          ],
+          "prediction_sha256": "065f368317eae498d9feb03daf13d070f5d4ac998e52e0c3c8693f79e1812a5c"
+        },
+        "Core": {
+          "width": 252,
+          "alpha": 215.44346900318823,
+          "varying": 252,
+          "rank": 150,
+          "correct": 105,
+          "accuracy": 0.6907894736842105,
+          "vs_poly": [
+            3,
+            12
+          ],
+          "vs_pick": [
+            2,
+            21
+          ],
+          "prediction_sha256": "a09a574bb4d97eaf4bb5aa0022f24277b9a7ab801c09060102cd5614ac8c0ed9"
+        },
+        "LevelPoly": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 414,
+          "rank": 150,
+          "correct": 134,
+          "accuracy": 0.881578947368421,
+          "vs_poly": [
+            26,
+            6
+          ],
+          "vs_pick": [
+            15,
+            5
+          ],
+          "prediction_sha256": "3b5bef733394685ee3aa420c87720b3945bfa2b651cfcb054e159071d53bd147"
+        },
+        "Level": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 414,
+          "rank": 150,
+          "correct": 115,
+          "accuracy": 0.756578947368421,
+          "vs_poly": [
+            12,
+            11
+          ],
+          "vs_pick": [
+            2,
+            11
+          ],
+          "prediction_sha256": "a8562ca62da0f8081ca8274f72099318a49197027c547d5d1f4b0186c66ff56f"
+        },
+        "Position": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 150,
+          "correct": 121,
+          "accuracy": 0.7960526315789473,
+          "vs_poly": [
+            17,
+            10
+          ],
+          "vs_pick": [
+            10,
+            13
+          ],
+          "prediction_sha256": "1222cbeab667bab97345b5b6069153ae3cfb74adb052bd817078241061094853"
+        },
+        "Excursion": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 150,
+          "correct": 121,
+          "accuracy": 0.7960526315789473,
+          "vs_poly": [
+            13,
+            6
+          ],
+          "vs_pick": [
+            4,
+            7
+          ],
+          "prediction_sha256": "91f9f7bd09e87f2d4ac6eee540e19a331ab4f47401b5497b2decf8850a1bd560"
+        },
+        "Envelope": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 150,
+          "correct": 114,
+          "accuracy": 0.75,
+          "vs_poly": [
+            10,
+            10
+          ],
+          "vs_pick": [
+            3,
+            13
+          ],
+          "prediction_sha256": "f91ed43e6cc70920e62dfa65c5838916ac635be71c105fbc166ac6b4ae82d5ae"
+        },
+        "Orientation": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 150,
+          "correct": 124,
+          "accuracy": 0.8157894736842105,
+          "vs_poly": [
+            15,
+            5
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "48a06053dc4bd71c3eadd0f0f203d426d415fa08c1bd68f1b255ce7b435fc259"
+        },
+        "Symmetric": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 150,
+          "correct": 128,
+          "accuracy": 0.8421052631578947,
+          "vs_poly": [
+            19,
+            5
+          ],
+          "vs_pick": [
+            10,
+            6
+          ],
+          "prediction_sha256": "40d37884705584baf618bf1521f695b6d6d38ae0ffc6b5687af28cce34b83d42"
+        },
+        "Mini420_4319": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 150,
+          "correct": 137,
+          "accuracy": 0.9013157894736842,
+          "vs_poly": [
+            28,
+            5
+          ],
+          "vs_pick": [
+            20,
+            7
+          ],
+          "prediction_sha256": "77749821d3a1e16c709cca95557f4a7664241c1eb9972c374cc43dd531fa2b11"
+        },
+        "Mini420_4320": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 150,
+          "correct": 131,
+          "accuracy": 0.8618421052631579,
+          "vs_poly": [
+            26,
+            9
+          ],
+          "vs_pick": [
+            18,
+            11
+          ],
+          "prediction_sha256": "8cb547b15fc6eabe0afad0f4424d7f41e6ec618430e18c2db2ce8e0c91a63c30"
+        },
+        "Mini420_4321": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 150,
+          "correct": 134,
+          "accuracy": 0.881578947368421,
+          "vs_poly": [
+            27,
+            7
+          ],
+          "vs_pick": [
+            20,
+            10
+          ],
+          "prediction_sha256": "37d581dab6b7483a4c0598b40c5a8ecf6a96160c22668ed0c089c6dd7e6d12e5"
+        },
+        "Mini420_4322": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 150,
+          "correct": 132,
+          "accuracy": 0.868421052631579,
+          "vs_poly": [
+            29,
+            11
+          ],
+          "vs_pick": [
+            17,
+            9
+          ],
+          "prediction_sha256": "22c03b7c15bcfb38a6c4d5de92d83de09d31515a2b4ecb42fda7778d8f1f17af"
+        },
+        "Mini420_4323": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 150,
+          "correct": 134,
+          "accuracy": 0.881578947368421,
+          "vs_poly": [
+            27,
+            7
+          ],
+          "vs_pick": [
+            17,
+            7
+          ],
+          "prediction_sha256": "de791dc76be338222906fbfa289bb097ff28144c35154ed9f8229347f440a277"
+        },
+        "Mini9996_4319": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9993,
+          "correct": 137,
+          "accuracy": 0.9013157894736842,
+          "vs_poly": [
+            29,
+            6
+          ],
+          "vs_pick": [
+            20,
+            7
+          ],
+          "prediction_sha256": "ba7d0594221f36305f7d1cab789ce818bed463d2e05c4181f584181ea9a5dc5c"
+        },
+        "Mini9996_4320": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9996,
+          "correct": 130,
+          "accuracy": 0.8552631578947368,
+          "vs_poly": [
+            25,
+            9
+          ],
+          "vs_pick": [
+            16,
+            10
+          ],
+          "prediction_sha256": "de66caefba87b1f4831748c7b93480f773f738ea8e83b3d6f75d009df4b3e808"
+        },
+        "Mini9996_4321": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9996,
+          "correct": 136,
+          "accuracy": 0.8947368421052632,
+          "vs_poly": [
+            27,
+            5
+          ],
+          "vs_pick": [
+            18,
+            6
+          ],
+          "prediction_sha256": "2c61f30ec63f2e333cf5e90400573dc7c03a446808ab7a93102ede630aba167a"
+        },
+        "Mini9996_4322": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9996,
+          "correct": 135,
+          "accuracy": 0.8881578947368421,
+          "vs_poly": [
+            25,
+            4
+          ],
+          "vs_pick": [
+            17,
+            6
+          ],
+          "prediction_sha256": "f520821c3a2f855d31141c2326a587fbaa780ad913521102858a163e695afff7"
+        },
+        "Mini9996_4323": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9996,
+          "correct": 133,
+          "accuracy": 0.875,
+          "vs_poly": [
+            25,
+            6
+          ],
+          "vs_pick": [
+            16,
+            7
+          ],
+          "prediction_sha256": "8720e95e8ab339ca0e3b8fa0af99dda0f0dc3dcc23dea1e5de39118e4b2386ea"
+        }
+      },
+      "holm_p": 0.165557861328125
+    },
+    {
+      "task": "UWaveGestureLibrary",
+      "archive": "UEA",
+      "train": 120,
+      "test": 320,
+      "channels": 3,
+      "length": 315,
+      "classes": 8,
+      "pick": "Orientation",
+      "paired_p": 8.004192428935576e-15,
+      "methods": {
+        "Poly": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 119,
+          "correct": 204,
+          "accuracy": 0.6375,
+          "vs_poly": [
+            0,
+            0
+          ],
+          "vs_pick": [
+            11,
+            83
+          ],
+          "prediction_sha256": "e34197cbedb1afa9f92a99bac096fdf28e7fe061080f7b6e73fac12a9c6a7dd6"
+        },
+        "Core": {
+          "width": 252,
+          "alpha": 215.44346900318823,
+          "varying": 252,
+          "rank": 119,
+          "correct": 203,
+          "accuracy": 0.634375,
+          "vs_poly": [
+            19,
+            20
+          ],
+          "vs_pick": [
+            10,
+            83
+          ],
+          "prediction_sha256": "c737a50f34a5858ab5ea16cae9558c100e918c42aa959f613c5e98d411bf8775"
+        },
+        "LevelPoly": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 417,
+          "rank": 119,
+          "correct": 174,
+          "accuracy": 0.54375,
+          "vs_poly": [
+            37,
+            67
+          ],
+          "vs_pick": [
+            16,
+            118
+          ],
+          "prediction_sha256": "e16e511bdaad1e1537e41dd82c81282464fb26ef380e83662f8c03a0a3d29b4d"
+        },
+        "Level": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 417,
+          "rank": 119,
+          "correct": 183,
+          "accuracy": 0.571875,
+          "vs_poly": [
+            25,
+            46
+          ],
+          "vs_pick": [
+            11,
+            104
+          ],
+          "prediction_sha256": "f2c3e3694ec1b425d2eeb676ad09539547317c15f958f067e7eede4eff6a2bce"
+        },
+        "Position": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 119,
+          "correct": 259,
+          "accuracy": 0.809375,
+          "vs_poly": [
+            75,
+            20
+          ],
+          "vs_pick": [
+            18,
+            35
+          ],
+          "prediction_sha256": "6cb754704a639ea202e8ee45cba452e47d510e7af8a952a859d5b5141c095185"
+        },
+        "Excursion": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 370,
+          "rank": 119,
+          "correct": 184,
+          "accuracy": 0.575,
+          "vs_poly": [
+            26,
+            46
+          ],
+          "vs_pick": [
+            8,
+            100
+          ],
+          "prediction_sha256": "8117b643843e060f1aea7231b22b7805eb357a6bdbcbae3f8d4f3aec5fc193ba"
+        },
+        "Envelope": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 119,
+          "correct": 230,
+          "accuracy": 0.71875,
+          "vs_poly": [
+            39,
+            13
+          ],
+          "vs_pick": [
+            12,
+            58
+          ],
+          "prediction_sha256": "bf7e86dae8d00dd714fe68e10d451a1151aad20dfff6af5e63809714687defaa"
+        },
+        "Orientation": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 119,
+          "correct": 276,
+          "accuracy": 0.8625,
+          "vs_poly": [
+            83,
+            11
+          ],
+          "vs_pick": [
+            0,
+            0
+          ],
+          "prediction_sha256": "b289f36314d5d8c47c37c2bb6ee20907d5e88ab3e30ca2e2d28ce0fd728501d3"
+        },
+        "Symmetric": {
+          "width": 420,
+          "alpha": 215.44346900318823,
+          "varying": 420,
+          "rank": 119,
+          "correct": 222,
+          "accuracy": 0.69375,
+          "vs_poly": [
+            51,
+            33
+          ],
+          "vs_pick": [
+            7,
+            61
+          ],
+          "prediction_sha256": "b20eea8f10fc49c6187978fb9bd57c49e6e6fbc1e237155c2aba8fdb1465d26a"
+        },
+        "Mini420_4319": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 119,
+          "correct": 294,
+          "accuracy": 0.91875,
+          "vs_poly": [
+            96,
+            6
+          ],
+          "vs_pick": [
+            30,
+            12
+          ],
+          "prediction_sha256": "d4954f8ecb850b86c36e9c849981a69fd30b5cff649a926cfc9ba2485b2bd652"
+        },
+        "Mini420_4320": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 419,
+          "rank": 119,
+          "correct": 288,
+          "accuracy": 0.9,
+          "vs_poly": [
+            91,
+            7
+          ],
+          "vs_pick": [
+            25,
+            13
+          ],
+          "prediction_sha256": "498d5b28ed00f776bb15cfc76a0b54a3256359d61d02fc1a2e992ac3930f5990"
+        },
+        "Mini420_4321": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 119,
+          "correct": 296,
+          "accuracy": 0.925,
+          "vs_poly": [
+            97,
+            5
+          ],
+          "vs_pick": [
+            31,
+            11
+          ],
+          "prediction_sha256": "80e85f24d9f4f4747a5aceb4f6e595e4fe3c50cb2358388641c4275bc39fe597"
+        },
+        "Mini420_4322": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 119,
+          "correct": 287,
+          "accuracy": 0.896875,
+          "vs_poly": [
+            92,
+            9
+          ],
+          "vs_pick": [
+            24,
+            13
+          ],
+          "prediction_sha256": "360fd33447e0c8f925f9fc62545f6c00ed55c500247aa8a39c2c46126b6c4813"
+        },
+        "Mini420_4323": {
+          "width": 420,
+          "alpha": 46.41588833612773,
+          "varying": 420,
+          "rank": 119,
+          "correct": 290,
+          "accuracy": 0.90625,
+          "vs_poly": [
+            95,
+            9
+          ],
+          "vs_pick": [
+            27,
+            13
+          ],
+          "prediction_sha256": "93e2ef151a64dca7f9ecc80a7233b63434dc5e81423458ba680c25f3f82434d2"
+        },
+        "Mini9996_4319": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9995,
+          "correct": 300,
+          "accuracy": 0.9375,
+          "vs_poly": [
+            100,
+            4
+          ],
+          "vs_pick": [
+            31,
+            7
+          ],
+          "prediction_sha256": "5065a460afe6a88d853feec71e0975382d848e7e1a5f61d66ee5cb6266089af7"
+        },
+        "Mini9996_4320": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9994,
+          "correct": 298,
+          "accuracy": 0.93125,
+          "vs_poly": [
+            99,
+            5
+          ],
+          "vs_pick": [
+            29,
+            7
+          ],
+          "prediction_sha256": "183d87a006533bd0e072911ad786c729016755c4cffde668fd2976160f229e43"
+        },
+        "Mini9996_4321": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9994,
+          "correct": 298,
+          "accuracy": 0.93125,
+          "vs_poly": [
+            99,
+            5
+          ],
+          "vs_pick": [
+            29,
+            7
+          ],
+          "prediction_sha256": "6649c88b5345bcdbc839fc8fad285da24705856c27f500c7641c3434d39a685b"
+        },
+        "Mini9996_4322": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9995,
+          "correct": 298,
+          "accuracy": 0.93125,
+          "vs_poly": [
+            98,
+            4
+          ],
+          "vs_pick": [
+            29,
+            7
+          ],
+          "prediction_sha256": "823cdaedef336191f64477f9d5fafab772bc983fd141f4d53504d306515d31ae"
+        },
+        "Mini9996_4323": {
+          "width": 9996,
+          "alpha": 0.001,
+          "varying": 9994,
+          "correct": 298,
+          "accuracy": 0.93125,
+          "vs_poly": [
+            99,
+            5
+          ],
+          "vs_pick": [
+            30,
+            8
+          ],
+          "prediction_sha256": "7d1c9580d3f70cf63f3427aec54c3045c9a9af4a76007a3606641f4688eddb3c"
+        }
+      },
+      "holm_p": 5.602934700254903e-14
+    }
+  ]
+}
